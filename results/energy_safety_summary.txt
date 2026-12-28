@@ -2,12 +2,12 @@
 
 Robot Mass (SolidCraft CAD 2.602 kg + Drive): 3.20 kg
 Avionics Power (PolarFire 5.20W + ATSAME70):  5.65 W
-Mean Traction Drive Power (S1..S5):           2.33 W
-Mean Total System Power:                      7.98 W
+Mean Traction Drive Power (S1..S5):           2.34 W
+Mean Total System Power:                      7.99 W
 4S 5000mAh LiPo Usable Energy (85% DoD):      62.90 Wh
-Estimated Continuous Runtime:                 7.88 hours (11.4 km range, 5.51 Wh/km)
+Estimated Continuous Runtime:                 7.87 hours (11.4 km range, 5.51 Wh/km)
 
 --- Formal Kinematic Braking Guarantee ---
 Worst-Case End-to-End Latency (Cam+UART+MCU): 54.1 ms
-Max Stopping Distance from v_max=1.25 m/s:    0.552 m (< Supervisor SAFE_STOP = 0.65 m)
-Min Control Barrier Margin across S1..S5:    +0.748 m (Verified Safe = 1)
+Max Stopping Distance from v_max=1.25 m/s:    0.552 m (< Supervisor SAFE_STOP = 0.72 m)
+Min Control Barrier Margin across S1..S5:    +0.577 m (Verified Safe = 1)

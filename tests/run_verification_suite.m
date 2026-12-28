@@ -145,6 +145,36 @@ function summary = run_verification_suite()
     bonus{end+1} = addCheck('Bonus 7: Endurance, Safety Proof & Media', ok_es, ...
         esStr, 'Barrier > 0, Runtime > 4h, GIF+Cover');
 
+    personMat = fullfile(resultsDir, 'person_pipeline_results.mat');
+    ok_person = false; personStr = 'missing';
+    if exist(personMat, 'file') == 2
+        P = load(personMat, 'stats');
+        ok_person = isfield(P.stats, 'yolo_available') && P.stats.yolo_available && ...
+            P.stats.det_rate_post_warmup >= 70.0;
+        personStr = sprintf('%s, Det=%.1f%%', P.stats.backend, P.stats.det_rate_post_warmup);
+    end
+    bonus{end+1} = addCheck('Bonus 8: MATLAB Deep-Learning Person Detector', ok_person, ...
+        personStr, 'DL backend, Det >= 70%');
+
+    clJson = fullfile(resultsDir, 'closed_loop_video_metrics.json');
+    ok_cl = false; clStr = 'missing';
+    if exist(clJson, 'file') == 2
+        CL = jsondecode(fileread(clJson));
+        ok_cl = (CL.final_err_m < 0.35) && (CL.uart_crc_pass_pct >= 99.0) && (CL.min_human_dist_m > 0.55);
+        clStr = sprintf('FinalErr=%.3fm, MinD=%.2fm, CRC=%.0f%%', ...
+            CL.final_err_m, CL.min_human_dist_m, CL.uart_crc_pass_pct);
+    end
+    bonus{end+1} = addCheck('Bonus 9: Real-Video Closed-Loop Tracking', ok_cl, ...
+        clStr, 'FinalErr < 0.35 m, CRC 100%, MinD > 0.55 m');
+
+    sfFile = fullfile(projRoot, 'models', 'TrackingSupervisorChart.slx');
+    ok_sf = exist(sfFile, 'file') == 2 || exist(sfFile, 'file') == 4;
+    if ok_sf
+        load_system(sfFile); close_system('TrackingSupervisorChart', 0);
+    end
+    bonus{end+1} = addCheck('Bonus 10: Stateflow Supervisor Chart', ok_sf, ...
+        'TrackingSupervisorChart.slx', 'Stateflow chart persisted');
+
     nCorePass = sum(cellfun(@(c) c.passed, checks));
     nCoreTotal = numel(checks);
     nBonusPass = sum(cellfun(@(c) c.passed, bonus));

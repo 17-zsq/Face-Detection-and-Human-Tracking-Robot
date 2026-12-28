@@ -4,7 +4,8 @@
 [![Track](https://img.shields.io/badge/Track-Robotics%20%26%20Embedded%20AI-2EA44F?style=flat)](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Face%20Detection%20and%20Human%20Tracking%20Robot)
 [![MATLAB](https://img.shields.io/badge/MATLAB%20%26%20Simulink-R2025b-orange?style=flat)](https://www.mathworks.com/products/matlab.html)
 [![CAD](https://img.shields.io/badge/3D%20CAD-SolidCraft%20STEP%20%2B%20.sc-7C3AED?style=flat)](cad/HumanTrackingRobot.step)
-[![Verification](https://img.shields.io/badge/Core%20Tests-9%2F9%20PASSED%20(16%2F16%20Extended)-brightgreen?style=flat)](results/verification_report.txt)
+[![Verification](https://img.shields.io/badge/Core%20Tests-9%2F9%20PASSED%20(19%2F19%20Extended)-brightgreen?style=flat)](results/verification_report.txt)
+[![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=17-zsq/Face-Detection-and-Human-Tracking-Robot)
 
 A simulation-first, hardware-aligned robotics solution to MathWorks Challenge Project **#214: Face Detection and Human Tracking Robot** (in collaboration with **Microchip Technology Inc.**).
 
@@ -17,7 +18,7 @@ Autonomous human-tracking robots are vital for assistive robotics, smart home se
 2. **Target loss during brief occlusions** (blind fixed-rate spinning sweeps past the target and never recovers).
 3. **Unsafe motion around static obstacles and sudden human stops** (no velocity feedforward, acceleration limiting, or anti-collision priority).
 
-This repository solves all three challenges in **MATLAB R2025b & Simulink**, backed by **real pretrained YOLOv8n / YOLO11n + Static INT8 ONNX quantization**, a **12-byte CRC-8 UART protocol**, a **4-state Polar Kalman Filter**, a **6-state supervisory FSM**, **Artificial Potential Field (APF) obstacle avoidance**, a **14-body parametric SolidCraft 3D CAD assembly (`.step` + `.sc`)**, and a **4:00 Full-HD narrated MP4 demo video**.
+This repository solves all three challenges in **MATLAB R2025b & Simulink**, backed by **MATLAB-orchestrated YOLOv8n person detection**, **native MATLAB YOLOv4**, **Cascade + KLT face tracking**, **Static INT8 ONNX quantization**, a **12-byte CRC-8 UART protocol**, a **4-state Polar Kalman Filter**, a **Stateflow 6-state supervisor**, **Artificial Potential Field (APF) obstacle avoidance**, a **real-video closed-loop tracking demo**, a **14-body parametric SolidCraft 3D CAD assembly (`.step` + `.sc`)**, and a **4:00 Full-HD narrated MP4 demo video**.
 
 ---
 
@@ -48,9 +49,9 @@ Both Simulink `.slx` models are **persisted on disk** under `models/` and verifi
 
 | Subsystem Node | Project #214 Hardware | Implementation |
 | :--- | :--- | :--- |
-| **Perception Node** | PolarFire SoC Video Kit (FPGA + CoreVectorBlox INT8) | `src/vision/run_face_video_pipeline.m` (Cascade + KLT) & `src/vision/yolo_real_comparison.py` (YOLOv8n, YOLO11n, Per-Channel Conv Static INT8 ONNX) |
+| **Perception Node** | PolarFire SoC Video Kit (FPGA + CoreVectorBlox INT8) | `src/vision/run_face_video_pipeline.m` (Cascade + KLT), `src/vision/run_person_yolo_pipeline.m` (MATLAB YOLOv8n ONNX / YOLOv4), `src/vision/yolo_real_comparison.py` (YOLOv8n, YOLO11n, Static INT8) |
 | **Inter-Board Link** | UART / SPI Serial Bus | `src/comm/encode_uart_frame.m` & `decode_uart_frame.m` (12-byte binary frame, `0xAA 0x55` header, CRC-8 poly `0x07`, 3.12% bus load @ 30 Hz / 115,200 baud) |
-| **Supervisor & Control** | ATSAME70-XULT (Arm Cortex-M7) | `src/control/TargetKalmanFilter.m` (4-state polar KF with ego-motion compensation), `src/control/TrackingSupervisor.m` (6-state FSM), conditional-integral PI/PD + FF + APF |
+| **Supervisor & Control** | ATSAME70-XULT (Arm Cortex-M7) | `models/TrackingSupervisorChart.slx` (Stateflow), `src/control/ChampionController.m` (KF + PI/PD + FF + APF + coasting speed cap) |
 | **3D Chassis & Plant** | Differential-Drive Robot | `cad/HumanTrackingRobot.step` (`L = 0.30 m`, `r = 0.05 m`), `models/ChampionTrackingRobotSim.slx` |
 
 ---
@@ -64,6 +65,8 @@ Full metrics JSON: [`results/yolo_benchmark_metrics.json`](results/yolo_benchmar
 | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Cascade + KLT Face Tracker** (MATLAB) | `visionface.avi` | Built-in | **100.0%** (65/65) | Range `1.27 ± 0.03 m` | **34.1 FPS** | 100% UART CRC-8 pass |
 | **Classical GMM + Blob** (MATLAB) | `atrium.mp4` | — | 82.2% | — | 65.6 FPS | Merges close pedestrians; sensitive to pauses |
+| **MATLAB YOLOv4 tiny-yolov4-coco** | `atrium.mp4` | Support package | **70.0%** | Native Computer Vision Toolbox | 18.2 FPS | Official MathWorks YOLO path; misses the far-edge second person more often |
+| **MATLAB-orchestrated YOLOv8n ONNX** | `atrium.mp4` | 12.23 MB | **82.22%** (75 inst)* | Deep Learning detector | 31.4 FPS ONNX | Used by `run_person_yolo_pipeline.m` |
 | **YOLOv8n (FP32 PyTorch)** | `atrium.mp4` | 6.25 MB (`.pt`) | **82.22%** (76 inst)* | Conf `0.776` | **37.1 FPS** | Clean individual boxes (100% of active person frames) |
 | **YOLO11n (FP32 PyTorch)** | `atrium.mp4` | 5.35 MB (`.pt`) | **82.22%** (74 inst)* | Conf `0.790` | **32.2 FPS** | Highest single-stage person confidence |
 | **YOLOv8n (FP32 ONNX opset 17)** | `atrium.mp4` | 12.23 MB | **82.22%** (75 inst)* | Conf `0.782` | 24.6 FPS | Exported to `models/yolov8n.onnx` |
@@ -73,7 +76,10 @@ Full metrics JSON: [`results/yolo_benchmark_metrics.json`](results/yolo_benchmar
 *\*Note: In `atrium.mp4` evaluation frames 31–120 (90 frames), frames 31–46 show an empty atrium walkway before the pedestrian enters at frame 47 (74/90 = 82.22% = **100% recall on all frames containing a human**).*
 
 ![Real YOLO vs GMM & INT8 Verification](results/yolo_vs_gmm_comparison.png)
+![MATLAB person detection](results/vision_person_pipeline_panel.png)
 ![Real Video Face Tracking](results/vision_video_tracking_panel.png)
+![Real-video closed-loop tracking](results/closed_loop_video_tracking.png)
+![Stateflow supervisor chart](results/stateflow_supervisor_chart.png)
 
 ### B. 5-Scenario × 4-Controller Ablation Benchmark
 Full CSV: [`results/benchmark_metrics.csv`](results/benchmark_metrics.csv) | Summary: [`results/benchmark_summary.txt`](results/benchmark_summary.txt)
@@ -81,16 +87,16 @@ Full CSV: [`results/benchmark_metrics.csv`](results/benchmark_metrics.csv) | Sum
 | Scenario | Method | Dist RMSE [m] | Final Err [m] | Bearing RMSE [°] | Min Human Dist [m] | Det Ratio [%] | Reacq [s] | Obs Clear [m] | Safe |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **S1 Nominal S-Curve (1.5s occ)** | Baseline P | 2.766 | 4.310 | 1.21 | 2.00 | 40.0 | ∞ | — | ✅ |
-| | **PID+KF+APF (Ours)** | **0.343** | **0.007** | **1.30** | **1.46** | **93.9** | **0.02** | — | ✅ |
+| | **PID+KF+APF (Ours)** | **0.346** | **0.007** | **1.24** | **1.46** | **93.9** | **0.02** | — | ✅ |
 | **S2 Heavy Occlusion (2.5s occ)** | Baseline P | 3.370 | 5.175 | 3.23 | 2.01 | 36.5 | 13.38 | — | ✅ |
-| | **PID+KF+APF (Ours)** | **0.340** | **0.010** | **1.22** | **1.42** | **89.9** | **0.02** | — | ✅ |
+| | **PID+KF+APF (Ours)** | **0.358** | **0.010** | **1.27** | **1.45** | **89.9** | **0.02** | — | ✅ |
 | **S3 Sudden Stop** | Baseline P | 0.526 | 0.002 | 0.26 | 1.50 | 100.0 | 0.00 | — | ✅ |
 | | **PID+KF+APF (Ours)** | **0.403** | **0.019** | **0.45** | **1.41** | **100.0** | **0.00** | — | ✅ |
 | **S4 Noisy 10Hz + 5% Dropouts** | Baseline P | 2.801 | 4.343 | 1.50 | 2.04 | 36.4 | ∞ | — | ✅ |
-| | **PID+KF+APF (Ours)** | **0.355** | **0.053** | **1.83** | **1.37** | **89.6** | **0.10** | — | ✅ |
+| | **PID+KF+APF (Ours)** | **0.355** | **0.076** | **1.86** | **1.39** | **89.6** | **0.10** | — | ✅ |
 | **S5 Static Obstacle Avoidance** | Baseline P | 0.546 | 0.012 | 1.25 | 1.51 | 100.0 | 0.00 | **-0.40** | ❌ |
 | | PID+KF+Sup | 0.252 | 0.018 | 1.27 | 1.47 | 100.0 | 0.00 | **-0.31** | ❌ |
-| | **PID+KF+APF (Ours)** | **0.359** | **0.018** | **5.46** | **1.43** | **94.6** | **0.00** | **+0.063** | ✅ |
+| | **PID+KF+APF (Ours)** | **0.406** | **0.019** | **6.03** | **1.46** | **90.1** | **0.00** | **+0.24** | ✅ |
 
 ![Multi-Scenario Trajectories](results/benchmark_trajectories.png)
 ![3D Champion Scene](results/champion_3d_scene.png)
@@ -98,20 +104,23 @@ Full CSV: [`results/benchmark_metrics.csv`](results/benchmark_metrics.csv) | Sum
 ### C. Narrated 4-Minute Demo Video & Automated Acceptance Tests
 - **Full-HD Narrated Demo Video (`04:00`, 1920×1080, H.264 + AAC + SRT)**: Generated automatically via [`src/video/generate_demo_video.py`](src/video/generate_demo_video.py) into `results/GlobalStudentChallenge2026_DemoVideo.mp4` alongside [`results/GlobalStudentChallenge2026_Subtitles.srt`](results/GlobalStudentChallenge2026_Subtitles.srt) and [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
 - **Cover and GIF**: [`results/video_cover_thumbnail.png`](results/video_cover_thumbnail.png), [`results/hero_live_demo.gif`](results/hero_live_demo.gif).
-- **Automated Verification Suite ([`results/verification_report.txt`](results/verification_report.txt))**: **9 / 9 Core KPIs PASSED** + **7 / 7 Extended Championship Deliverables PASSED (16 / 16 Total)**.
+- **Real-video closed loop** ([`results/closed_loop_video_tracking.png`](results/closed_loop_video_tracking.png)): `visionface.avi` detections drive the champion controller; final distance error `0.033 m`, CRC `100%`.
+- **Stateflow supervisor** ([`results/stateflow_supervisor_chart.png`](results/stateflow_supervisor_chart.png), [`models/TrackingSupervisorChart.slx`](models/TrackingSupervisorChart.slx)).
+- **Automated Verification Suite ([`results/verification_report.txt`](results/verification_report.txt))**: **9 / 9 Core KPIs PASSED** + **10 / 10 Extended Deliverables PASSED (19 / 19 Total)**.
 
 ### D. Monte Carlo Robustness, Multi-Person ID, Energy and Safety
 These numbers come from the local result files. The 2/200 and 4/200 violation counts were recomputed from `results/monte_carlo_results.mat`.
 
 | Check | Measured result | Source |
 | :--- | :--- | :--- |
-| 200-trial Monte Carlo | Success `88.0%`, collision-free `97.0%`, median final error `0.015 m` | [`results/monte_carlo_summary.txt`](results/monte_carlo_summary.txt) |
-| Worst-case min human distance in those 200 trials | `0.347 m` | same file; **2 / 200** trials went to `<= 0.55 m` |
-| Obstacle collisions in those 200 trials | **4 / 200** trials had obstacle clearance `<= 0` | recomputed from `results/monte_carlo_results.mat` |
+| 200-trial Monte Carlo | Success `86.0%`, collision-free `100.0%`, median final error `0.015 m` | [`results/monte_carlo_summary.txt`](results/monte_carlo_summary.txt) |
+| Worst-case min human distance in those 200 trials | `1.228 m` | same file; **0 / 200** trials went to `<= 0.55 m` |
+| Obstacle collisions in those 200 trials | **0 / 200** | same file |
+| Real-video closed loop | Final error `0.033 m`, min distance `1.319 m` | [`results/closed_loop_video_summary.txt`](results/closed_loop_video_summary.txt) |
 | Multi-person ID retention | Retention `99.1%`, final lock `100.0%`, mean ID switches `3.06` | [`results/multiperson_id_summary.txt`](results/multiperson_id_summary.txt) |
-| Energy and barrier | Mean power `7.98 W`, runtime `7.88 h`, S1–S5 barrier margin `+0.75 m` | [`results/energy_safety_summary.txt`](results/energy_safety_summary.txt) |
+| Energy and barrier | Mean power `7.99 W`, runtime `7.87 h`, S1–S5 barrier margin `+0.577 m` | [`results/energy_safety_summary.txt`](results/energy_safety_summary.txt) |
 
-The S1–S5 barrier check and the 200-trial Monte Carlo are different tests. The formal barrier result does **not** mean every randomized trial stayed outside `0.55 m`.
+The S1–S5 barrier check and the 200-trial Monte Carlo are different tests. After the coasting-speed cap, this Monte Carlo run recorded `0 / 200` human-distance violations and `100%` collision-free trials.
 
 ![Monte Carlo robustness](results/monte_carlo_robustness.png)
 ![Multi-person ID retention](results/multiperson_id_retention.png)
@@ -122,12 +131,16 @@ The S1–S5 barrier check and the 200-trial Monte Carlo are different tests. The
 
 ## 5. Generative AI Usage & Engineering Validation (20/100 Rubric)
 
-Full audit trail: [`AI_USAGE_LOG.md`](AI_USAGE_LOG.md). Every AI-assisted script, Simulink model, SolidCraft 3D CAD feature, and quantized neural network was executed and verified locally—catching and resolving real engineering bugs including:
-1. Pure-P steady-state velocity lag ($0.50\text{ m}$) and blind-search occlusion lock loss.
-2. Integrator overshoot lock when the human stops (fixed via conditional leak + `-0.35 m/s` gentle reverse trimming).
-3. APF obstacle repulsion vs. camera FOV target-lock trade-off in S5.
-4. YOLOv8 concatenated Detect-head `[0..640]` box vs. `[0..1]` probability scale collapse under naive full-graph INT8 quantization (resolved via Per-Channel Conv QDQ quantization + letterbox preprocessing, restoring **IoU = 0.941** and **100% recall**).
-5. Headless R2025b `save_system` Java `FileSystemNotifier` rename recovery to persist both `.slx` models cleanly on disk.
+Full audit trail: [`AI_USAGE_LOG.md`](AI_USAGE_LOG.md).
+
+| Role | What generative AI did | What was verified locally |
+| :--- | :--- | :--- |
+| Architecture and scaffolding | Drafted two-board mapping, Simulink builders, UART pack/unpack, and first-pass docs | MATLAB R2025b `load_system` + `sim`, CRC round-trip tests |
+| Perception | Proposed YOLO / INT8 / MATLAB detector fallbacks | atrium.mp4 and visionface.avi runs; YOLOv4 support package install; ONNX INT8 IoU |
+| Control | Proposed KF, supervisor, APF, and later the coasting-speed cap | 5x4 benchmark, 200-trial Monte Carlo, real-video closed loop |
+| CAD and media | Assisted SolidCraft feature script and video generator | interference check = 0; 4:00 1080p MP4 duration/resolution check |
+
+Rejected or corrected AI suggestions included full-graph INT8 quantization, an oversized APF radius that dropped face lock, and an early coasting law that kept charging forward on a drifted Kalman range. Every submitted number comes from a local result file.
 
 ---
 
@@ -141,19 +154,22 @@ build_tracking_simulink();      % Persist & verify models/HumanTrackingRobotSim.
 build_champion_simulink();      % Persist & verify models/ChampionTrackingRobotSim.slx
 run_baseline_sim();             % Phase 1 baseline metrics & plots
 run_face_video_pipeline();      % Real-video Cascade + KLT + CRC-8 UART
-run_person_yolo_pipeline();     % MATLAB person detection pipeline
+run_person_yolo_pipeline();     % MATLAB YOLOv8n / YOLOv4 person detection
+run_closed_loop_video_tracking(); % visionface.avi detections -> UART -> controller
+build_supervisor_stateflow();   % Persist models/TrackingSupervisorChart.slx
 run_benchmark_suite();          % 5-scenario x 4-controller benchmark + 3D view
 run_monte_carlo_suite(200);     % 200-trial robustness study
 run_multiperson_id_test();      % 100-trial multi-person ID retention
 run_energy_and_safety_analysis(); % endurance + kinematic barrier
 int8_quantization_study();      % CoreVectorBlox INT8 & UART link budget
-run_verification_suite();       % 9/9 Core + 7/7 Extended checks (16/16 PASS)
+run_verification_suite();       % 9/9 Core + 10/10 Extended checks (19/19 PASS)
 ```
 
 ```powershell
-# Optional: Re-run real YOLOv8n/YOLO11n + Static INT8 QDQ benchmark & 4:00 1080p MP4 generator
-E:\miniconda\envs\yolo\python.exe src/vision/yolo_real_comparison.py
-E:\miniconda\envs\yolo\python.exe src/video/generate_demo_video.py
+# Optional: Re-run YOLOv8n/YOLO11n + Static INT8 QDQ benchmark and the 4:00 MP4 generator
+# If the yolo conda env is elsewhere, point MATLAB/Python at that interpreter.
+python src/vision/yolo_real_comparison.py
+python src/video/generate_demo_video.py
 ```
 
 ---
@@ -171,6 +187,7 @@ E:\miniconda\envs\yolo\python.exe src/video/generate_demo_video.py
 ├── models/
 │   ├── HumanTrackingRobotSim.slx      # Persisted Phase 1 baseline Simulink model
 │   ├── ChampionTrackingRobotSim.slx   # Persisted full two-board Champion Simulink model
+│   ├── TrackingSupervisorChart.slx    # Stateflow 6-state supervisor
 │   └── yolov8n_int8.onnx              # Calibrated Static INT8 QDQ YOLOv8n model (3.43 MB)
 ├── official_materials/                # Official MathWorks Project #214 reference docs
 ├── docs/
@@ -189,6 +206,6 @@ E:\miniconda\envs\yolo\python.exe src/video/generate_demo_video.py
 │   ├── embedded/                      # INT8 quantization & UART bandwidth study
 │   └── video/                         # Automated 4:00 1080p narrated MP4 video generator
 ├── tests/
-│   └── run_verification_suite.m       # 9/9 Core + 4/4 Extended automated acceptance tests
+│   └── run_verification_suite.m       # Core KPI + extended deliverable acceptance tests
 └── results/                           # Generated CSVs, JSONs, diagrams, renders & MP4/SRT
 ```

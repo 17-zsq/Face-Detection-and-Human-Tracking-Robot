@@ -1,0 +1,13 @@
+{
+  "video_file": "visionface.avi",
+  "frames_total": 65,
+  "d_ref_m": 1.5,
+  "initial_true_range_m": 1.3191438371274085,
+  "final_true_range_m": 1.5329834690481978,
+  "final_err_m": 0.032983469048197822,
+  "min_human_dist_m": 1.3191438371274085,
+  "det_ratio_pct": 100,
+  "uart_crc_pass_pct": 100,
+  "mean_abs_range_err_m": 0.043273955789652818,
+  "hold_ratio_pct": 100
+}

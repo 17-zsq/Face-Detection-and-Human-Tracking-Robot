@@ -210,6 +210,7 @@ function res = run_mc_trial(cfg, methodName)
 
     kf = TargetKalmanFilter(dt);
     sup = TrackingSupervisor(dt);
+    champ = ChampionController(dt);
 
     min_hd = inf; min_oc = inf; sum_sq = 0.0;
 
@@ -250,46 +251,11 @@ function res = run_mc_trial(cfg, methodName)
             v_cmd = max(0.0, min(v_max, v_cmd));
             w_cmd = max(-w_max, min(w_max, w_cmd));
         else
-            kf.predict(v_prev, w_prev);
-            if det, kf.update(zr, zb); end
-            est_d = kf.x(1); est_dd = kf.x(2); est_psi = kf.x(3);
-            [st, sweepW] = sup.step(det > 0.5, est_d, est_psi, kf.initialized);
-
-            switch st
-                case {0, 4}
-                    v_cmd = 0.0; w_cmd = sweepW;
-                case 5
-                    v_cmd = -0.15; w_cmd = 0.0;
-                case {1, 2, 3}
-                    ed = est_d - d_ref;
-                    if sign(ed) ~= sign(int_ed) && abs(int_ed) > 0.05, int_ed = int_ed * 0.5; end
-                    if abs(ed) < 0.04, int_ed = int_ed * 0.85; else, int_ed = max(-0.8, min(0.8, int_ed + ed*dt)); end
-                    v_ff = max(0.0, min(0.75, est_dd + v_prev * cos(est_psi)));
-                    v_cmd = 1.25*ed + 0.55*int_ed + 0.55*v_ff;
-                    if st == 2 && abs(ed) < 0.03, v_cmd = 0.25*v_ff; end
-                    eu = est_psi / (fov_rad/2); d_eu = (eu - prev_eu)/dt; prev_eu = eu;
-                    w_cmd = 2.40*eu + 0.12*d_eu;
-                    if v_cmd > 0, v_cmd = v_cmd * max(0.28, 1.0 - 0.55*min(1.0, abs(eu))); end
-            end
-
+            obsNow = [];
             if ~isempty(cfg.obs)
-                ox = cfg.obs(1); oy = cfg.obs(2); orad = cfg.obs(3);
-                clr = hypot(xr - ox, yr - oy) - orad;
-                if clr < 0.85
-                    rel_o = atan2(sin(atan2(oy - yr, ox - xr) - th), cos(atan2(oy - yr, ox - xr) - th));
-                    if abs(rel_o) < deg2rad(72)
-                        ss = -1.0; if rel_o < 0, ss = 1.0; end
-                        rat = max(0.0, (0.85 - clr)/0.85);
-                        w_cmd = max(0.35, min(1.0, clr/0.55))*w_cmd + ss*(1.5*rat + 2.2*rat^2);
-                        if abs(rel_o) < deg2rad(35), v_cmd = min(v_cmd, max(0.45, 1.15*clr)); end
-                    end
-                end
+                obsNow = cfg.obs;
             end
-
-            v_cmd = max(-0.35, min(v_max, v_cmd));
-            w_cmd = max(-w_max, min(w_max, w_cmd));
-            v_cmd = max(v_prev - a_max*dt, min(v_prev + a_max*dt, v_cmd));
-            w_cmd = max(w_prev - alpha_max*dt, min(w_prev + alpha_max*dt, w_cmd));
+            [v_cmd, w_cmd] = champ.step(det > 0.5, zr, zb, xr, yr, th, obsNow);
         end
 
         v_prev = v_cmd; w_prev = w_cmd;

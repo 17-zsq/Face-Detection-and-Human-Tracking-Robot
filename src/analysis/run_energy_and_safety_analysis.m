@@ -121,7 +121,7 @@ function esReport = run_energy_and_safety_analysis()
     esReport.energy_Wh_per_km       = round(wh_per_km, 2);
     esReport.worst_case_latency_ms  = round(1000 * tau_total_s, 1);
     esReport.worst_case_stop_dist_m = round(d_stop_from_vmax, 3);
-    esReport.hard_stop_threshold_m  = 0.65;
+    esReport.hard_stop_threshold_m  = 0.72;
     esReport.formal_safety_verified = all(scenMinMargin > 0);
     esReport.min_barrier_margin_m   = round(min(scenMinMargin), 3);
 
@@ -142,7 +142,7 @@ function esReport = run_energy_and_safety_analysis()
         runtime_hours, range_km, wh_per_km);
     fprintf(fid, '--- Formal Kinematic Braking Guarantee ---\n');
     fprintf(fid, 'Worst-Case End-to-End Latency (Cam+UART+MCU): %.1f ms\n', 1000*tau_total_s);
-    fprintf(fid, 'Max Stopping Distance from v_max=1.25 m/s:    %.3f m (< Supervisor SAFE_STOP = 0.65 m)\n', d_stop_from_vmax);
+    fprintf(fid, 'Max Stopping Distance from v_max=1.25 m/s:    %.3f m (< Supervisor SAFE_STOP = 0.72 m)\n', d_stop_from_vmax);
     fprintf(fid, 'Min Control Barrier Margin across S1..S5:    +%.3f m (Verified Safe = %d)\n', ...
         min(scenMinMargin), esReport.formal_safety_verified);
     fclose(fid);

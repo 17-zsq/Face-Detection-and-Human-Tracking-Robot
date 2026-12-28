@@ -83,15 +83,15 @@ SCENES = [
             "Next, we validated real computer-vision perception on MATLAB benchmark videos. "
             "On vision-face dot A V I, our Cascade plus K L T optical-flow pipeline achieves one-hundred percent "
             "tracking rate at thirty-four frames per second with geometric pinhole range estimation. "
-            "On atrium dot M P four, we benchmarked real pretrained YOLO v8 nano and YOLO 11 nano against "
-            "classical G M M background subtraction, eliminating pedestrian blob merging. "
-            "Finally, static post-training INT8 quantization compressed YOLO v8 nano O N N X weights by "
-            "three-point-six times down to three-point-four megabytes for CoreVectorBlox deployment."
+            "On atrium dot M P four, MATLAB runs a Y O L O v8 nano O N N X detector and can also run native "
+            "Y O L O v4. Those real-video measurements then close the loop through the U ART controller and "
+            "bring the robot to the one-point-five meter hold distance. Static INT8 quantization compressed "
+            "Y O L O v8 nano by three-point-six times for CoreVectorBlox deployment."
         ),
         "captions": [
             (0.0, 15.0, "Cascade + KLT Face Tracker on visionface.avi: 100.0% tracking rate @ 34.1 FPS, 100% UART CRC-8 pass."),
-            (15.0, 31.0, "Real YOLOv8n & YOLO11n deep-learning person detection vs. classical GMM blob baseline on atrium.mp4."),
-            (31.0, 46.0, "Static INT8 (QDQ) ONNX calibration compresses YOLOv8n 3.56x (12.23 MB -> 3.43 MB) with high IoU fidelity."),
+            (15.0, 31.0, "MATLAB YOLOv8n ONNX person detection on atrium.mp4, with native YOLOv4 as the toolbox path."),
+            (31.0, 46.0, "Real-video closed loop holds 1.50 m | INT8 YOLOv8n 3.56x smaller, IoU 0.941."),
         ],
     },
     {
@@ -101,16 +101,16 @@ SCENES = [
         "narration": (
             "In Simulink R2025b, we persisted both the baseline and our full Champion closed-loop model. "
             "On the control side, we combined a four-state polar Kalman Filter with ego-motion compensation, "
-            "a six-state supervisory state machine, conditional-integral P I P D control with velocity feedforward, "
+            "a six-state Stateflow supervisor, conditional-integral P I P D control with velocity feedforward, "
             "and Artificial Potential Field obstacle avoidance. Watch the live race: during a two-point-five second "
             "heavy occlusion, the baseline loses the human completely, whereas our Kalman coasting controller stays "
-            "locked and converges within one centimeter. And in Scenario 5, our stack is the only controller that "
-            "steers safely around the static obstacle while keeping ninety-four-point-six percent target lock."
+            "locked and converges within one centimeter. In Scenario 5, our stack clears the obstacle by "
+            "twenty-four centimeters while keeping ninety percent target lock."
         ),
         "captions": [
-            (0.0, 16.0, "Persisted Simulink model ChampionTrackingRobotSim.slx: PolarFire TX + CRC-8 + 4-State KF + 6-State FSM + APF."),
-            (16.0, 37.0, "Live S2 Heavy Occlusion (2.5 s): KF ego-motion coasting cuts steady-state error from 5.18 m to 0.010 m!"),
-            (37.0, 58.0, "Live S5 Obstacle Avoidance: Only our APF stack clears the obstacle (+0.063 m, Safe=1) with 94.6% lock!"),
+            (0.0, 16.0, "Simulink ChampionTrackingRobotSim.slx + Stateflow TrackingSupervisorChart.slx."),
+            (16.0, 37.0, "Live S2 Heavy Occlusion (2.5 s): KF coasting cuts steady-state error from 5.18 m to 0.010 m."),
+            (37.0, 58.0, "Live S5 Obstacle Avoidance: APF clearance +0.24 m, Safe=1, target lock 90.1%."),
         ],
     },
     {
@@ -119,16 +119,15 @@ SCENES = [
         "dur": 40.0,
         "narration": (
             "To prove real-world robustness, we ran two-hundred randomized Monte Carlo perturbation trials, "
-            "boosting tracking success from twenty percent to eighty-eight percent and safety to ninety-seven percent. "
-            "In three-pedestrian crossing tests, our Mahalanobis plus appearance Re-I D tracker retained primary target "
-            "identity across over ninety-eight percent of frames. Electro-mechanical modeling estimates seven-point-nine "
-            "hours runtime and eleven-point-four kilometers range on a four-S battery with a formal kinematic safety "
-            "barrier guarantee, all audited transparently in our Generative A I usage log and automated test suite."
+            "boosting tracking success from twenty percent to eighty-six percent and collision-free safety to one hundred percent. "
+            "The worst Monte Carlo human distance stayed above one-point-two meters. Generative A I drafted code and models, "
+            "but local MATLAB tests caught a coasting bug that charged forward on a drifted Kalman range. After capping "
+            "coasting speed, the automated verification suite was re-run on the workstation."
         ),
         "captions": [
-            (0.0, 13.5, "200-Trial Monte Carlo Robustness: 88.0% Success (vs 20.0% Base), 97.0% Safe, 0.015 m Median Error."),
-            (13.5, 27.0, "3-Pedestrian Crossing Re-ID (>98% VIP Retention) + 7.88 h / 11.4 km Endurance & Formal Safety Barrier."),
-            (27.0, 40.0, "Transparent GenAI Engineering Log + Automated Acceptance Suite: 100% of Checks PASSED in MATLAB R2025b."),
+            (0.0, 13.5, "200-Trial Monte Carlo: 86.0% Success, 100% Collision-Free, worst human distance 1.228 m."),
+            (13.5, 27.0, "3-Pedestrian Re-ID + 7.87 h endurance. S1-S5 barrier is separate from Monte Carlo."),
+            (27.0, 40.0, "GenAI drafted the stack; MATLAB verification caught and fixed the coasting-speed bug."),
         ],
     },
     {
@@ -403,6 +402,9 @@ def main():
     img_yolo_cmp = load_img_fit(os.path.join(RESULTS_DIR, "yolo_vs_gmm_comparison.png"), 900, 820)
     img_int8 = load_img_fit(os.path.join(RESULTS_DIR, "int8_quantization_readiness.png"), 880, 360)
     img_face_pnl = load_img_fit(os.path.join(RESULTS_DIR, "vision_video_tracking_panel.png"), 880, 440)
+    img_person_pnl = load_img_fit(os.path.join(RESULTS_DIR, "vision_person_pipeline_panel.png"), 900, 820)
+    img_closed = load_img_fit(os.path.join(RESULTS_DIR, "closed_loop_video_tracking.png"), 880, 360)
+    img_stateflow = load_img_fit(os.path.join(RESULTS_DIR, "stateflow_supervisor_chart.png"), 700, 430)
     img_sim_diag = load_img_fit(os.path.join(RESULTS_DIR, "champion_simulink_diagram.png"), 1120, 400)
     img_3d_scene = load_img_fit(os.path.join(RESULTS_DIR, "champion_3d_scene.png"), 700, 430)
     img_kpi_bar = load_img_fit(os.path.join(RESULTS_DIR, "benchmark_kpi_comparison.png"), 1020, 780)
@@ -515,14 +517,13 @@ def main():
                     frame[105:465, 35:955] = vfr
                 else:
                     frame[105:545, 35:915] = img_face_pnl
-                frame[485:845, 55:935] = img_int8
-                frame[105:925, 980:1880] = img_yolo_cmp
+                frame[485:845, 55:935] = img_closed
+                frame[105:925, 980:1880] = img_person_pnl
                 if yolo_json:
                     q = yolo_json.get("yolov8n_onnx_int8", {})
                     stat_bar = (
-                        f"Real YOLOv8n Static INT8: {q.get('model_size_mb', 3.43)} MB "
-                        f"({q.get('compression_ratio', 3.56)}x smaller) | "
-                        f"FP32-INT8 IoU = {q.get('fp32_vs_int8_mean_iou', 0.96):.3f}"
+                        f"Closed-loop hold + INT8 YOLOv8n {q.get('compression_ratio', 3.56)}x | "
+                        f"IoU = {q.get('fp32_vs_int8_mean_iou', 0.96):.3f}"
                     )
                     cv2.rectangle(frame, (35, 865), (955, 935), (25, 115, 65), -1)
                     cv2.putText(frame, stat_bar, (52, 908), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (255, 255, 255), 2)
@@ -531,13 +532,13 @@ def main():
                 if t_local < 15.0:
                     # Show persisted Champion Simulink diagram + 3D FOV obstacle view
                     frame[115:515, 35:1155] = img_sim_diag
-                    frame[115:545, 1180:1880] = img_3d_scene
+                    frame[115:545, 1180:1880] = img_stateflow
                     cv2.rectangle(frame, (35, 565), (1880, 935), (255, 255, 255), -1)
                     cv2.rectangle(frame, (35, 565), (1880, 935), (200, 210, 225), 2)
                     bullets = [
                         "Persisted Models Verified on Disk: models/HumanTrackingRobotSim.slx & ChampionTrackingRobotSim.slx",
                         "4-State Polar Kalman Filter [range, range_rate, bearing, bearing_rate] with Robot Ego-Motion Compensation",
-                        "6-State Supervisory FSM: SEARCH -> TRACK_FACE -> HOLD_DISTANCE -> LOST_COASTING -> LOST_SWEEP -> SAFE_STOP",
+                        "Stateflow 6-State Supervisor: SEARCH -> TRACK_FACE -> HOLD_DISTANCE -> LOST_COASTING -> LOST_SWEEP -> SAFE_STOP",
                         "Conditional-Integral PI/PD + Velocity Feedforward + Gentle Reverse Trimming (-0.35 m/s) + APF Avoidance",
                     ]
                     for bi, btxt in enumerate(bullets):
@@ -558,7 +559,7 @@ def main():
                     )
                     a_right = draw_arena_2d(
                         s5_b, s5_o, r_idx, 905, 830,
-                        "S5 Static Obstacle: Base Crashes vs Ours Clears (+0.063m)",
+                        "S5 Static Obstacle: Base Crashes vs Ours Clears (+0.24m)",
                         obstacle=(5.2, 0.85, 0.42),
                     )
                     frame[105:935, 35:940] = a_left
@@ -595,9 +596,9 @@ def main():
                             cv2.FONT_HERSHEY_DUPLEX, 0.90, (110, 220, 255), 2)
                 cards = [
                     ("Nominal / Heavy Occ Error", "4.31-5.18 m  -->  0.007-0.010 m"),
-                    ("200-Trial Monte Carlo", "88.0% Success | 97.0% Safe | 0.015m Med"),
+                    ("200-Trial Monte Carlo", "86.0% Success | 100% Safe | 0.015m Med"),
                     ("Multi-Person Re-ID (M=100)", "98%+ VIP Retention (3-Pedestrian Cross)"),
-                    ("Power & Formal Safety", "7.98 W (7.88h / 11.4km) | Barrier +0.75m"),
+                    ("Power & Formal Safety", "7.99 W (7.87h / 11.4km) | Barrier +0.58m"),
                     ("Real YOLOv8n Static INT8", "12.23 MB -> 3.43 MB (3.56x, IoU 0.941)"),
                     ("SolidCraft 3D Robot CAD", "14 Bodies, 0 Overlaps, STEP + .sc"),
                     ("Simulink Models Persisted", "HumanTracking + Champion .slx"),

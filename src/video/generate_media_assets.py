@@ -158,7 +158,7 @@ def build_hero_gif():
             s5_o["xr"].flatten(), s5_o["yr"].flatten(), s5_o["theta_r"].flatten(),
             kb,
             "2. Static Obstacle Avoidance (APF)",
-            f"Base crashes (-0.40m) | Ours clears (+0.063m)",
+            f"Base crashes (-0.40m) | Ours clears (+0.24m)",
             obstacle=(5.2, 0.85, 0.42),
         )
         p3 = draw_panel_sim(

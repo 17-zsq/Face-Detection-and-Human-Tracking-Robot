@@ -1,0 +1,8 @@
+=== Real-Video Closed-Loop Tracking (visionface.avi) ===
+Initial true range : 1.319 m
+Final true range   : 1.533 m (ref 1.50 m)
+Final distance err : 0.033 m
+Min human distance : 1.319 m
+Detection ratio    : 100.0 %
+UART CRC pass      : 100.0 %
+Hold ratio |e|<0.25: 100.0 %

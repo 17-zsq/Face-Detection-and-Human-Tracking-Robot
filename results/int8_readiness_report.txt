@@ -1,8 +1,11 @@
 === PolarFire SoC CoreVectorBlox INT8 & UART Link Readiness ===
-Tiny-YOLOv4 (416x416, analytical) FP32 size : 24.24 MB
-Tiny-YOLOv4 (416x416, analytical) INT8 size : 6.06 MB (4.0x compression)
-Calibrated INT8 Activation SQNR             : 39.29 dB
-Calibrated INT8 Mean Abs Error              : 0.00353
+Measured model                              : YOLOv8n
+Source                                      : results/yolo_benchmark_metrics.json
+FP32 ONNX size                              : 12.23 MB
+Static INT8 ONNX size                       : 3.43 MB (3.56x compression)
+FP32 vs INT8 mean box IoU                   : 0.9409
+Reference activation INT8 SQNR              : 39.29 dB
+Reference activation INT8 MAE               : 0.00353
 UART 12-byte Frame (115200 baud, 8N1) max   : 960 Hz
 UART Bandwidth Utilization @ 30 Hz          : 3.12 %
 UART Bandwidth Utilization @ 60 Hz          : 6.25 %

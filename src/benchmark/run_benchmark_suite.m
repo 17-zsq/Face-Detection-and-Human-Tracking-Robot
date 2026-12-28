@@ -260,6 +260,7 @@ function out = simulate_one(scenarioName, methodName)
     % Controllers & estimators
     kf = TargetKalmanFilter(dt);
     sup = TrackingSupervisor(dt);
+    champ = ChampionController(dt);
     int_ed = 0.0;
     prev_eu = 0.0;
     v_prev = 0.0; w_prev = 0.0;
@@ -338,7 +339,7 @@ function out = simulate_one(scenarioName, methodName)
                     w_cmd = 0.0;
                 end
 
-            case {'PID_KF_Supervisor', 'PID_KF_APF_Optimal'}
+            case 'PID_KF_Supervisor'
                 kf.predict(v_prev, w_prev);
                 if last_det && mod(k-1, camRateDiv) == 0
                     kf.update(last_zr, last_zb);
@@ -383,33 +384,14 @@ function out = simulate_one(scenarioName, methodName)
                         end
                 end
 
-                % APF obstacle avoidance + acceleration limiting for Optimal stack
-                if strcmp(methodName, 'PID_KF_APF_Optimal') && ~isempty(obstacles)
-                    for oi = 1:size(obstacles, 1)
-                        ox = obstacles(oi,1); oy = obstacles(oi,2); orad = obstacles(oi,3);
-                        d_obs_c = hypot(xr(k) - ox, yr(k) - oy);
-                        clr_now = d_obs_c - orad;
-                        d_infl = 0.85; % compact influence clearance [m] so robot stays locked on human
-                        if clr_now < d_infl
-                            ang_to_obs = atan2(oy - yr(k), ox - xr(k));
-                            rel_to_obs = atan2(sin(ang_to_obs - th(k)), cos(ang_to_obs - th(k)));
-                            % Only steer strongly if obstacle is ahead
-                            if abs(rel_to_obs) < deg2rad(72)
-                                steer_sign = -1.0;
-                                if rel_to_obs < 0
-                                    steer_sign = 1.0;
-                                end
-                                ratio = max(0.0, (d_infl - clr_now) / d_infl);
-                                rep_w = steer_sign * (1.5 * ratio + 2.2 * ratio^2);
-                                goal_w_scale = max(0.35, min(1.0, clr_now / 0.55));
-                                w_cmd = goal_w_scale * w_cmd + rep_w;
-                                if abs(rel_to_obs) < deg2rad(35)
-                                    v_cmd = min(v_cmd, max(0.45, 1.15 * clr_now));
-                                end
-                            end
-                        end
-                    end
+            case 'PID_KF_APF_Optimal'
+                obsNow = [];
+                if ~isempty(obstacles)
+                    obsNow = obstacles;
                 end
+                detNow = last_det > 0.5;
+                [v_cmd, w_cmd, st] = champ.step(detNow, last_zr, last_zb, xr(k), yr(k), th(k), obsNow);
+                state_hist(k) = st;
         end
 
         % Actuator saturation (+ accel limit for Optimal)

@@ -16,7 +16,7 @@ classdef TrackingSupervisor < handle
         coast_timeout = 2.6     % [s] Keep coasting on KF prediction during occlusions
         d_ref = 1.50
         d_deadband = 0.05
-        d_safe_stop = 0.65
+        d_safe_stop = 0.72
         dt = 0.02
     end
 

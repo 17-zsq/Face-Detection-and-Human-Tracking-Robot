@@ -1,0 +1,4 @@
+{
+  "matlab_yolov4_available": true,
+  "matlab_yolov4_model": "tiny-yolov4-coco"
+}

@@ -19,13 +19,13 @@ $$\Delta d_{\text{stop}}(v) = v \cdot \tau_{\text{total}} + \frac{v^2}{2 a_{\tex
 At maximum forward speed $v_{\max} = 1.25\text{ m/s}$:
 $$\Delta d_{\text{stop}}(1.25) = 1.25 \times 0.0541 + \frac{1.25^2}{2 \times 1.80} = 0.0676 + 0.4340 = 0.5016\text{ m}$$
 
-Adding a physical residual bumper clearance $d_{\text{margin}} = 0.05\text{ m}$ yields a worst-case emergency stopping distance of **$0.552\text{ m}$**—strictly below our supervisory FSM's `SAFE_STOP` hard brake trigger ($d_{\text{SAFE\_STOP}} = 0.65\text{ m}$) and well below the regulated following setpoint ($d_{\text{ref}} = 1.50\text{ m}$).
+Adding a physical residual bumper clearance $d_{\text{margin}} = 0.05\text{ m}$ yields a worst-case emergency stopping distance of **$0.552\text{ m}$**—strictly below our supervisory `SAFE_STOP` hard brake trigger ($d_{\text{SAFE\_STOP}} = 0.72\text{ m}$) and well below the regulated following setpoint ($d_{\text{ref}} = 1.50\text{ m}$).
 
 More generally, defining the **Discrete-Time Kinematic Safety Barrier Function**:
 $$h(d, v) = d - \left(v_+ \tau_{\text{total}} + \frac{v_+^2}{2 a_{\text{brake}}} + d_{\text{personal}}\right) \ge 0, \quad v_+ = \max(0, v), \quad d_{\text{personal}} = 0.50\text{ m}$$
 ensures that even if the human halts abruptly at any instant, the robot stops before entering the $0.50\text{ m}$ personal safety zone. Across all 5 nominal/extreme scenarios (`S1–S5`), $h(d(t), v(t)) > 0$ holds strictly at every timestep (`results/energy_and_safety_barrier.png`).
 
-This S1–S5 barrier check is separate from the 200-trial Monte Carlo study. In that randomized study, the champion controller was collision-free in `97.0%` of trials. The worst-case minimum human distance was `0.347 m`, and `2 / 200` trials reached `<= 0.55 m`. Those Monte Carlo violations are reported in `results/monte_carlo_summary.txt` and are not overwritten by the S1–S5 barrier result.
+This S1–S5 barrier check is separate from the 200-trial Monte Carlo study. After capping coasting speed at `0.35 m/s`, the latest Monte Carlo run was collision-free in `100.0%` of trials. The worst-case minimum human distance was `1.228 m`, and `0 / 200` trials reached `<= 0.55 m`. Those numbers come from `results/monte_carlo_summary.txt`.
 
 ---
 

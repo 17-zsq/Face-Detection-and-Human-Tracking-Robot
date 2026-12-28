@@ -28,35 +28,35 @@ Cascade + KLT Face Tracker on visionface.avi: 100.0% tracking rate @ 34.1 FPS, 1
 
 8
 00:01:27,000 --> 00:01:43,000
-Real YOLOv8n & YOLO11n deep-learning person detection vs. classical GMM blob baseline on atrium.mp4.
+MATLAB YOLOv8n ONNX person detection on atrium.mp4, with native YOLOv4 as the toolbox path.
 
 9
 00:01:43,000 --> 00:01:58,000
-Static INT8 (QDQ) ONNX calibration compresses YOLOv8n 3.56x (12.23 MB -> 3.43 MB) with high IoU fidelity.
+Real-video closed loop holds 1.50 m | INT8 YOLOv8n 3.56x smaller, IoU 0.941.
 
 10
 00:01:58,000 --> 00:02:14,000
-Persisted Simulink model ChampionTrackingRobotSim.slx: PolarFire TX + CRC-8 + 4-State KF + 6-State FSM + APF.
+Simulink ChampionTrackingRobotSim.slx + Stateflow TrackingSupervisorChart.slx.
 
 11
 00:02:14,000 --> 00:02:35,000
-Live S2 Heavy Occlusion (2.5 s): KF ego-motion coasting cuts steady-state error from 5.18 m to 0.010 m!
+Live S2 Heavy Occlusion (2.5 s): KF coasting cuts steady-state error from 5.18 m to 0.010 m.
 
 12
 00:02:35,000 --> 00:02:56,000
-Live S5 Obstacle Avoidance: Only our APF stack clears the obstacle (+0.063 m, Safe=1) with 94.6% lock!
+Live S5 Obstacle Avoidance: APF clearance +0.24 m, Safe=1, target lock 90.1%.
 
 13
 00:02:56,000 --> 00:03:09,500
-200-Trial Monte Carlo Robustness: 88.0% Success (vs 20.0% Base), 97.0% Safe, 0.015 m Median Error.
+200-Trial Monte Carlo: 86.0% Success, 100% Collision-Free, worst human distance 1.228 m.
 
 14
 00:03:09,500 --> 00:03:23,000
-3-Pedestrian Crossing Re-ID (>98% VIP Retention) + 7.88 h / 11.4 km Endurance & Formal Safety Barrier.
+3-Pedestrian Re-ID + 7.87 h endurance. S1-S5 barrier is separate from Monte Carlo.
 
 15
 00:03:23,000 --> 00:03:36,000
-Transparent GenAI Engineering Log + Automated Acceptance Suite: 100% of Checks PASSED in MATLAB R2025b.
+GenAI drafted the stack; MATLAB verification caught and fixed the coasting-speed bug.
 
 16
 00:03:36,000 --> 00:03:48,000
