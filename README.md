@@ -9,6 +9,10 @@
 
 A simulation-first, hardware-aligned robotics solution to MathWorks Challenge Project **#214: Face Detection and Human Tracking Robot** (in collaboration with **Microchip Technology Inc.**).
 
+![Live 3-Scenario Simulation Hero GIF](results/hero_live_demo.gif)
+
+> **One-Command Full Reproduction (MATLAB R2025b)**: Open MATLAB in the repository root and run `run_all` — automatically builds & persists all 3 Simulink/Stateflow `.slx` models, executes real-video vision & closed-loop tests, runs the 5×4 ablation + 200-trial Monte Carlo + 100-trial Multi-Person Re-ID + Endurance/Safety proofs, and verifies **19 / 19 automated engineering checks**.
+
 ---
 
 ## 1. Problem Statement & Motivation
@@ -41,9 +45,10 @@ Designed parametrically in **SolidCraft** (`cad/HumanTrackingRobot.sc` and ISO 1
 
 ## 3. System Architecture & Persisted Simulink Models
 
-Both Simulink `.slx` models are **persisted on disk** under `models/` and verified to load and simulate cleanly via `load_system` + `sim`:
+Three Simulink/Stateflow `.slx` models are **persisted on disk** under `models/` and verified to load and simulate deterministically via `load_system` + `sim`:
 - [`models/HumanTrackingRobotSim.slx`](models/HumanTrackingRobotSim.slx) — Phase 1 pure-proportional baseline model ([diagram](results/simulink_model_diagram.png)).
-- [`models/ChampionTrackingRobotSim.slx`](models/ChampionTrackingRobotSim.slx) — Full two-board closed-loop architecture with 50 Hz discrete ZOH sampling, `PolarFire_Perception_UART_TX` (12-byte CRC-8 framing), and `ATSAME70_KF_Supervisor_APF` (`FinalErr = 0.009 m`, `MinObsClr = +0.038 m`, `CRC = 100.0%`).
+- [`models/ChampionTrackingRobotSim.slx`](models/ChampionTrackingRobotSim.slx) — Full two-board closed-loop architecture with 50 Hz discrete ZOH sampling, `PolarFire_Perception_UART_TX` (12-byte CRC-8 framing), and `ATSAME70_KF_Supervisor_APF` (`FinalErr = 0.010 m`, `MinObsClr = +0.237 m`, `CRC = 100.0%`, bit-identical across repeated `sim()` runs).
+- [`models/TrackingSupervisorChart.slx`](models/TrackingSupervisorChart.slx) — Native hierarchical Stateflow 6-state supervisor (`NORMAL_MODES` superstate + high-priority `SAFE_STOP` barrier transition).
 
 ![Champion Simulink Block Diagram](results/champion_simulink_diagram.png)
 
@@ -109,7 +114,7 @@ Full CSV: [`results/benchmark_metrics.csv`](results/benchmark_metrics.csv) | Sum
 - **Automated Verification Suite ([`results/verification_report.txt`](results/verification_report.txt))**: **9 / 9 Core KPIs PASSED** + **10 / 10 Extended Deliverables PASSED (19 / 19 Total)**.
 
 ### D. Monte Carlo Robustness, Multi-Person ID, Energy and Safety
-These numbers come from the local result files. The 2/200 and 4/200 violation counts were recomputed from `results/monte_carlo_results.mat`.
+All numbers below come directly from the local simulation output files under `results/`.
 
 | Check | Measured result | Source |
 | :--- | :--- | :--- |
@@ -147,7 +152,10 @@ Rejected or corrected AI suggestions included full-graph INT8 quantization, an o
 ## 6. Quick Start (Reproduce Everything)
 
 ```matlab
-% Inside MATLAB R2025b:
+% Option A — Single-command full reproduction inside MATLAB R2025b:
+run_all;
+
+% Option B — Step-by-step execution:
 addpath(genpath('src')); addpath('tests');
 
 build_tracking_simulink();      % Persist & verify models/HumanTrackingRobotSim.slx

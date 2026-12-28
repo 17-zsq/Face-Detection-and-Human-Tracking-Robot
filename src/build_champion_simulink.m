@@ -104,10 +104,10 @@ function modelPath = build_champion_simulink()
     cCfg = find(slroot, '-isa', 'Stateflow.EMChart', ...
         'Path', [modelName '/ATSAME70_KF_Supervisor_APF']);
     cCfg.Script = sprintf([ ...
-        'function [v_cmd, w_cmd, fsm_state, crc_ok] = fcn(uart_pkt, xr, yr, th)\n' ...
+        'function [v_cmd, w_cmd, fsm_state, crc_ok] = fcn(t, uart_pkt, xr, yr, th)\n' ...
         'coder.extrinsic(''champion_simulink_step'');\n' ...
         'v_cmd = 0.0; w_cmd = 0.0; fsm_state = 0.0; crc_ok = 0.0;\n' ...
-        '[v_cmd, w_cmd, fsm_state, crc_ok] = champion_simulink_step(uart_pkt, xr, yr, th);\n' ...
+        '[v_cmd, w_cmd, fsm_state, crc_ok] = champion_simulink_step(t, uart_pkt, xr, yr, th);\n' ...
         'end\n']);
 
     %% 5. Differential-Drive Kinematics + Integrators
@@ -165,7 +165,8 @@ function modelPath = build_champion_simulink()
     add_line(modelName, 'Human_Target_Trajectory/1', 'Log_xh/1', 'autorouting', 'on');
     add_line(modelName, 'Human_Target_Trajectory/2', 'Log_yh/1', 'autorouting', 'on');
 
-    add_line(modelName, 'PolarFire_Perception_UART_TX/1', 'ATSAME70_KF_Supervisor_APF/1', 'autorouting', 'on');
+    add_line(modelName, 'Clock/1', 'ATSAME70_KF_Supervisor_APF/1', 'autorouting', 'on');
+    add_line(modelName, 'PolarFire_Perception_UART_TX/1', 'ATSAME70_KF_Supervisor_APF/2', 'autorouting', 'on');
     add_line(modelName, 'PolarFire_Perception_UART_TX/2', 'Log_range/1', 'autorouting', 'on');
 
     add_line(modelName, 'ATSAME70_KF_Supervisor_APF/1', 'DiffDrive_Kinematics/1', 'autorouting', 'on');
@@ -185,9 +186,9 @@ function modelPath = build_champion_simulink()
     add_line(modelName, 'ZOH_y/1', 'PolarFire_Perception_UART_TX/5', 'autorouting', 'on');
     add_line(modelName, 'ZOH_th/1', 'PolarFire_Perception_UART_TX/6', 'autorouting', 'on');
 
-    add_line(modelName, 'ZOH_x/1', 'ATSAME70_KF_Supervisor_APF/2', 'autorouting', 'on');
-    add_line(modelName, 'ZOH_y/1', 'ATSAME70_KF_Supervisor_APF/3', 'autorouting', 'on');
-    add_line(modelName, 'ZOH_th/1', 'ATSAME70_KF_Supervisor_APF/4', 'autorouting', 'on');
+    add_line(modelName, 'ZOH_x/1', 'ATSAME70_KF_Supervisor_APF/3', 'autorouting', 'on');
+    add_line(modelName, 'ZOH_y/1', 'ATSAME70_KF_Supervisor_APF/4', 'autorouting', 'on');
+    add_line(modelName, 'ZOH_th/1', 'ATSAME70_KF_Supervisor_APF/5', 'autorouting', 'on');
     add_line(modelName, 'Int_theta/1', 'DiffDrive_Kinematics/3', 'autorouting', 'on');
 
     add_line(modelName, 'Int_x/1', 'Log_xr/1', 'autorouting', 'on');

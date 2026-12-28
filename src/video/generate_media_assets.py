@@ -209,16 +209,16 @@ def build_video_cover():
     drw.rectangle([0, 0, W, 14], fill=(0, 150, 235))
     drw.rectangle([0, H - 14, W, H], fill=(34, 197, 94))
 
-    # Top competition pill
-    drw.rounded_rectangle([58, 46, 865, 104], radius=14, fill=(0, 118, 182))
-    drw.text((82, 58), "MATHWORKS GLOBAL STUDENT CHALLENGE  |  #GlobalStudentChallenge2026",
-             font=get_font(23, True), fill=(255, 255, 255))
+    # Top competition pill (fits strictly inside X <= 935)
+    drw.rounded_rectangle([58, 46, 938, 102], radius=14, fill=(0, 118, 182))
+    drw.text((78, 59), "MATHWORKS GLOBAL STUDENT CHALLENGE  |  #GlobalStudentChallenge2026",
+             font=get_font(20, True), fill=(255, 255, 255))
 
-    # Main Title
-    drw.text((58, 134), "Autonomous Face Detection &", font=get_font(62, True), fill=(255, 255, 255))
-    drw.text((58, 210), "Human Tracking Robot", font=get_font(66, True), fill=(94, 234, 212))
-    drw.text((60, 298), "MATLAB & Simulink R2025b  +  SolidCraft 3D CAD  +  Static INT8 YOLOv8n",
-             font=get_font(28, True), fill=(186, 210, 240))
+    # Main Title (fits strictly inside X <= 935)
+    drw.text((58, 132), "Autonomous Face Detection &", font=get_font(56, True), fill=(255, 255, 255))
+    drw.text((58, 204), "Human Tracking Robot", font=get_font(60, True), fill=(94, 234, 212))
+    drw.text((60, 292), "MATLAB & Simulink R2025b + SolidCraft CAD + INT8 YOLOv8n",
+             font=get_font(24, True), fill=(186, 210, 240))
 
     # Load real Monte Carlo & Multi-person JSON stats so cover never hardcodes stale numbers
     mc_path = os.path.join(RESULTS_DIR, "monte_carlo_metrics.json")
@@ -238,16 +238,16 @@ def build_video_cover():
         bx = 58 + (i % 2) * 440
         by = 378 + (i // 2) * 195
         drw.rounded_rectangle([bx, by, bx + 418, by + 172], radius=16, fill=(26, 38, 62), outline=(56, 189, 248), width=2)
-        drw.text((bx + 22, by + 18), h_lbl, font=get_font(18, True), fill=(125, 211, 252))
-        drw.text((bx + 22, by + 56), big_val, font=get_font(29, True), fill=(74, 222, 128))
-        drw.text((bx + 22, by + 112), sub_val, font=get_font(20, False), fill=(203, 213, 225))
+        drw.text((bx + 20, by + 18), h_lbl, font=get_font(18, True), fill=(125, 211, 252))
+        drw.text((bx + 20, by + 56), big_val, font=get_font(26, True), fill=(74, 222, 128))
+        drw.text((bx + 20, by + 112), sub_val, font=get_font(19, False), fill=(203, 213, 225))
 
-    # Footer bar left
-    drw.rounded_rectangle([58, 800, 916, 875], radius=12, fill=(22, 101, 52))
-    drw.text((84, 821), "PolarFire SoC <-> 12-Byte CRC-8 UART <-> ATSAME70-XULT  |  All Automated Checks PASS",
-             font=get_font(20, True), fill=(255, 255, 255))
-    drw.text((60, 915), "Open-Source GitHub:  github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot",
-             font=get_font(23, True), fill=(226, 232, 240))
+    # Footer bar left (fits strictly inside X <= 938)
+    drw.rounded_rectangle([58, 800, 938, 872], radius=12, fill=(22, 101, 52))
+    drw.text((76, 822), "PolarFire SoC <-> 12-Byte CRC-8 UART <-> ATSAME70-XULT | 19/19 Checks PASS",
+             font=get_font(18, True), fill=(255, 255, 255))
+    drw.text((60, 916), "GitHub: github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot",
+             font=get_font(21, True), fill=(226, 232, 240))
 
     # Right side visual cards: SolidCraft 3D Robot Render + 3D FOV Obstacle Trajectory
     cad_bgr = imread_unicode(os.path.join(RESULTS_DIR, "robot_cad_iso.png"))

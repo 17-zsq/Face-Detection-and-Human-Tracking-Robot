@@ -1,9 +1,13 @@
-function [v_cmd, w_cmd, fsm_state, crc_ok] = champion_simulink_step(uart_pkt, xr, yr, th)
-%CHAMPION_SIMULINK_STEP Decode UART, run the shared champion controller.
-    persistent ctrl
-    if isempty(ctrl)
+function [v_cmd, w_cmd, fsm_state, crc_ok] = champion_simulink_step(t, uart_pkt, xr, yr, th)
+%CHAMPION_SIMULINK_STEP Decode UART and step the shared ChampionController.
+%   Automatically resets persistent controller state at t == 0 (or on a new sim
+%   run where t < last_t) so repeated sim() runs in one session are bit-identical.
+
+    persistent ctrl last_t
+    if isempty(ctrl) || isempty(last_t) || (t <= 0.0) || (t < last_t)
         ctrl = ChampionController(0.02);
     end
+    last_t = t;
 
     crc_ok = 0.0;
     det = false;
