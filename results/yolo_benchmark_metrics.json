@@ -1,0 +1,46 @@
+{
+  "video": "atrium.mp4 (120 frames, eval frames 31..120) & visionface.avi (65 frames)",
+  "matlab_gmm_blob": {
+    "det_rate_pct": 82.2,
+    "fps": 65.6,
+    "notes": "MATLAB vision.ForegroundDetector + BlobAnalysis (merges overlapping pedestrians & sensitive to static pauses)"
+  },
+  "opencv_mog2_blob": {
+    "det_rate_pct": 85.56,
+    "person_instances": 79,
+    "fps": 318.3
+  },
+  "yolov8n_pytorch_fp32": {
+    "det_rate_pct": 82.22,
+    "person_instances": 76,
+    "mean_conf": 0.776,
+    "fps": 37.1
+  },
+  "yolo11n_pytorch_fp32": {
+    "det_rate_pct": 82.22,
+    "person_instances": 74,
+    "mean_conf": 0.79,
+    "fps": 32.2
+  },
+  "yolov8n_onnx_fp32": {
+    "model_size_mb": 12.23,
+    "det_rate_pct": 82.22,
+    "person_instances": 75,
+    "mean_conf": 0.782,
+    "fps": 24.6
+  },
+  "yolov8n_onnx_int8": {
+    "model_size_mb": 3.43,
+    "compression_ratio": 3.56,
+    "det_rate_pct": 82.22,
+    "person_instances": 74,
+    "mean_conf": 0.77,
+    "fps": 25.5,
+    "fp32_vs_int8_mean_iou": 0.9409,
+    "fp32_vs_int8_mean_conf_diff": 0.0187
+  },
+  "two_stage_yolo_plus_face_visionface_avi": {
+    "frames": 65,
+    "dual_lock_rate_pct": 100.0
+  }
+}

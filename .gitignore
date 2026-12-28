@@ -4,3 +4,5 @@
 slprj/
 src/results/
 *.log
+models/yolov8n.pt
+models/yolov8n.onnx

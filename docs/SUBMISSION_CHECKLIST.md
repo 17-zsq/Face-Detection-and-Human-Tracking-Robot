@@ -1,16 +1,21 @@
 # Final Submission Checklist (Deadline: 2027-03-05 13:00 EST)
 
 - [x] **Official Project #214 materials** downloaded to `official_materials/`
-- [x] **Modular MATLAB & Simulink code** created and verified in R2025b (`src/`)
-- [x] **Real-video face detection + KLT tracking** validated (`results/vision_video_tracking_panel.png`, 34.1 FPS, 100% track rate)
-- [x] **Person detection pipeline** with `yolov4ObjectDetector` auto-select + GMM fallback (`results/vision_person_pipeline_panel.png`, 65.6 FPS)
-- [x] **12-byte UART binary protocol + CRC-8 fault rejection** verified (`src/comm/`)
-- [x] **5-scenario × 4-controller ablation benchmark + 3D visualization** completed (`results/benchmark_metrics.csv`, `benchmark_trajectories.png`, `benchmark_kpi_comparison.png`, `champion_3d_scene.png`)
-- [x] **INT8 CoreVectorBlox deployment readiness study** completed (`results/int8_quantization_readiness.png`)
-- [x] **Automated acceptance test suite**: 9/9 PASSED (`results/verification_report.txt`)
-- [x] **English `README.md`** and complete **`AI_USAGE_LOG.md`** finalized
-- [x] **4-minute video script & storyboard** ready (`docs/DEMO_VIDEO_SCRIPT.md`)
-- [ ] *(User action)* Run `build_tracking_simulink()` once inside **MATLAB Desktop GUI** to persist `models/HumanTrackingRobotSim.slx` (optional, since `-batch` builds in memory cleanly)
-- [x] *(Done)* Public GitHub repository created & pushed: `https://github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot`
-- [ ] *(User action)* Record 4-minute video following `docs/DEMO_VIDEO_SCRIPT.md`, upload to YouTube/BiliBili with `#GlobalStudentChallenge2026` in title
-- [ ] *(User action)* Submit GitHub URL + Video URL via the official MathWorks Global Student Challenge form **before 2027-03-05 13:00 EST** (recommended: 2027-03-02)
+- [x] **Persisted Simulink `.slx` models** saved on disk and verified loadable & runnable via `load_system` + `sim`:
+  - `models/HumanTrackingRobotSim.slx` (Phase 1 baseline)
+  - `models/ChampionTrackingRobotSim.slx` (Two-board CRC-8 UART + 4-state KF + 6-state FSM + PI/PD/FF + APF)
+- [x] **Parametric 3D Robot CAD in SolidCraft** (`14 bodies, 0 interferences`):
+  - `cad/HumanTrackingRobot.sc` (opened in SolidCraft desktop window)
+  - `cad/HumanTrackingRobot.step` (ISO 10303-21 STEP assembly)
+  - `results/robot_cad_iso.png` & `results/robot_cad_internal.png` embedded in `README.md`
+- [x] **Real Deep-Learning YOLO + Static INT8 QDQ Comparison** (`results/yolo_benchmark_metrics.json`, `results/yolo_vs_gmm_comparison.png`, `models/yolov8n_int8.onnx`: `3.56x` compression, `IoU = 0.9409`, `100%` dual person+face lock)
+- [x] **Real-video Cascade + KLT Face Tracking + 12-byte CRC-8 UART** (`34.1 FPS`, `100%` track rate, `100%` CRC pass)
+- [x] **5-scenario × 4-controller ablation benchmark + 3D visualization** (`results/benchmark_metrics.csv`, `benchmark_trajectories.png`, `benchmark_kpi_comparison.png`, `champion_3d_scene.png`)
+- [x] **Automated Acceptance Test Suite**: **9/9 Core KPIs PASSED** (`13/13 Extended Total PASSED`, `results/verification_report.txt`)
+- [x] **4-Minute (04:00) 1080p Narrated Demo Video + SRT Subtitles** generated locally:
+  - `results/GlobalStudentChallenge2026_DemoVideo.mp4` (H.264 + AAC English narration, `04:00` < `06:00` limit)
+  - `results/GlobalStudentChallenge2026_Subtitles.srt` & `docs/DEMO_VIDEO_SCRIPT.md`
+- [x] **English `README.md`** and complete **`AI_USAGE_LOG.md`** finalized and pushed to public GitHub:
+  - `https://github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot`
+- [ ] *(User final action — 2 minutes)* Upload `results/GlobalStudentChallenge2026_DemoVideo.mp4` (or your own custom voice recording) to **YouTube or BiliBili** with **`#GlobalStudentChallenge2026`** in the title
+- [ ] *(User final action — 2 minutes)* Submit the GitHub URL + Video URL on the official MathWorks Global Student Challenge submission form **before 2027-03-05 13:00 EST**

@@ -1,0 +1,1673 @@
+{
+  "about": {
+    "design": "HumanTrackingRobot",
+    "format": "solidcraft/104",
+    "replay": "solidcraft-cli eval script.json (timeline.add steps need a build that reads this design format)",
+    "version": "0.75.0"
+  },
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "320 mm",
+        "name": "chassis_L",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "240 mm",
+        "name": "chassis_W",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "300 mm",
+        "name": "wheelbase",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "100 mm",
+        "name": "wheel_d",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "26 mm",
+        "name": "wheel_w",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "expression": "115 mm",
+        "name": "mast_h",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Chassis_Base"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            50.0
+          ],
+          "height": "10",
+          "id": 85,
+          "length": "chassis_L",
+          "name": "Deck_Plate",
+          "operation": "new_body",
+          "param_names": [
+            "d1",
+            "d2",
+            "d3"
+          ],
+          "requested_body_names": [
+            "Chassis_Base"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "chassis_W"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Chassis_Base",
+          "edge_names": [
+            "F85:+x|F85:+y",
+            "F85:+y|F85:-x",
+            "F85:+x|F85:-y",
+            "F85:-x|F85:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                160.0,
+                120.0,
+                55.0
+              ],
+              "min": [
+                -160.0,
+                -120.0,
+                45.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                160.0,
+                120.0,
+                55.0
+              ],
+              "min": [
+                -160.0,
+                -120.0,
+                45.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                160.0,
+                120.0,
+                55.0
+              ],
+              "min": [
+                -160.0,
+                -120.0,
+                45.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                160.0,
+                120.0,
+                55.0
+              ],
+              "min": [
+                -160.0,
+                -120.0,
+                45.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              160.0,
+              120.0,
+              50.0
+            ],
+            [
+              -160.0,
+              120.0,
+              50.0
+            ],
+            [
+              160.0,
+              -120.0,
+              50.0
+            ],
+            [
+              -160.0,
+              -120.0,
+              50.0
+            ]
+          ],
+          "id": 86,
+          "name": "Deck_Corner_Fillets",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d4"
+          ],
+          "radius": "36",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            20.0,
+            "chassis_W/2 - 20",
+            36.0
+          ],
+          "height": "20",
+          "id": 87,
+          "length": "54",
+          "name": "Motor_Mount_L",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d5",
+            "d6",
+            "d7"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "34"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "centred": true,
+          "corner": [
+            20.0,
+            "-chassis_W/2 + 20",
+            36.0
+          ],
+          "height": "20",
+          "id": 88,
+          "length": "54",
+          "name": "Motor_Mount_R",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d8",
+            "d9",
+            "d10"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "34"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "chassis_W/2 - 5",
+            50.0
+          ],
+          "height": "wheelbase/2 - wheel_w/2 - 1 - (chassis_W/2 - 5)",
+          "id": 89,
+          "name": "Drive_Axle_L",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d11",
+            "d12"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(12 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "-chassis_W/2 + 5",
+            50.0
+          ],
+          "height": "wheelbase/2 - wheel_w/2 - 1 - (chassis_W/2 - 5)",
+          "id": 90,
+          "name": "Drive_Axle_R",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d13",
+            "d14"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(12 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -115.0,
+            0.0,
+            20.0
+          ],
+          "height": "26",
+          "id": 91,
+          "name": "Caster_Housing",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d15",
+            "d16"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(42 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -115.0,
+            0.0,
+            19.0
+          ],
+          "height": "15",
+          "id": 92,
+          "name": "Caster_Pocket",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d17",
+            "d18"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(34 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            95.0,
+            78.0,
+            54.0
+          ],
+          "height": "31.5",
+          "id": 93,
+          "name": "Canopy_Pillar_1",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d19",
+            "d20"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(10 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            95.0,
+            -78.0,
+            54.0
+          ],
+          "height": "31.5",
+          "id": 94,
+          "name": "Canopy_Pillar_2",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d21",
+            "d22"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(10 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -95.0,
+            78.0,
+            54.0
+          ],
+          "height": "31.5",
+          "id": 95,
+          "name": "Canopy_Pillar_3",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d23",
+            "d24"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(10 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -95.0,
+            -78.0,
+            54.0
+          ],
+          "height": "31.5",
+          "id": 96,
+          "name": "Canopy_Pillar_4",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d25",
+            "d26"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(10 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            97.0,
+            47.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 97,
+          "name": "PCB_Standoff_1",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d27",
+            "d28"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            97.0,
+            -23.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 98,
+          "name": "PCB_Standoff_2",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d29",
+            "d30"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            13.0,
+            47.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 99,
+          "name": "PCB_Standoff_3",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d31",
+            "d32"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            13.0,
+            -23.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 100,
+          "name": "PCB_Standoff_4",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d33",
+            "d34"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -17.0,
+            40.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 101,
+          "name": "PCB_Standoff_5",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d35",
+            "d36"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -17.0,
+            -16.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 102,
+          "name": "PCB_Standoff_6",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d37",
+            "d38"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -93.0,
+            40.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 103,
+          "name": "PCB_Standoff_7",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d39",
+            "d40"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            -93.0,
+            -16.0,
+            54.0
+          ],
+          "height": "9",
+          "id": 104,
+          "name": "PCB_Standoff_8",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d41",
+            "d42"
+          ],
+          "participants": [
+            "Chassis_Base"
+          ],
+          "radius": "(6 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "wheelbase/2 - wheel_w/2",
+            50.0
+          ],
+          "body_names": [
+            "Wheel_Tire_L"
+          ],
+          "height": "wheel_w",
+          "id": 105,
+          "name": "Tire_L_Outer",
+          "operation": "new_body",
+          "param_names": [
+            "d43",
+            "d44"
+          ],
+          "radius": "(wheel_d) / 2",
+          "requested_body_names": [
+            "Wheel_Tire_L"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "wheelbase/2 - wheel_w/2 - 2",
+            50.0
+          ],
+          "height": "wheel_w + 4",
+          "id": 106,
+          "name": "Tire_L_Bore",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d45",
+            "d46"
+          ],
+          "participants": [
+            "Wheel_Tire_L"
+          ],
+          "radius": "(wheel_d - 32) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "wheelbase/2 - (wheel_w - 4)/2",
+            50.0
+          ],
+          "body_names": [
+            "Wheel_Hub_L"
+          ],
+          "height": "wheel_w - 4",
+          "id": 107,
+          "name": "Hub_L_Body",
+          "operation": "new_body",
+          "param_names": [
+            "d47",
+            "d48"
+          ],
+          "radius": "(wheel_d - 33) / 2",
+          "requested_body_names": [
+            "Wheel_Hub_L"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "-wheelbase/2 - wheel_w/2",
+            50.0
+          ],
+          "body_names": [
+            "Wheel_Tire_R"
+          ],
+          "height": "wheel_w",
+          "id": 108,
+          "name": "Tire_R_Outer",
+          "operation": "new_body",
+          "param_names": [
+            "d49",
+            "d50"
+          ],
+          "radius": "(wheel_d) / 2",
+          "requested_body_names": [
+            "Wheel_Tire_R"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "-wheelbase/2 - wheel_w/2 - 2",
+            50.0
+          ],
+          "height": "wheel_w + 4",
+          "id": 109,
+          "name": "Tire_R_Bore",
+          "name_kept_by": [],
+          "operation": "cut",
+          "param_names": [
+            "d51",
+            "d52"
+          ],
+          "participants": [
+            "Wheel_Tire_R"
+          ],
+          "radius": "(wheel_d - 32) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            20.0,
+            "-wheelbase/2 - (wheel_w - 4)/2",
+            50.0
+          ],
+          "body_names": [
+            "Wheel_Hub_R"
+          ],
+          "height": "wheel_w - 4",
+          "id": 110,
+          "name": "Hub_R_Body",
+          "operation": "new_body",
+          "param_names": [
+            "d53",
+            "d54"
+          ],
+          "radius": "(wheel_d - 33) / 2",
+          "requested_body_names": [
+            "Wheel_Hub_R"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "base": [
+            -115.0,
+            -6.0,
+            15.0
+          ],
+          "body_names": [
+            "Caster_Wheel"
+          ],
+          "height": "12",
+          "id": 111,
+          "name": "Rear_Caster_Wheel",
+          "operation": "new_body",
+          "param_names": [
+            "d55",
+            "d56"
+          ],
+          "radius": "(30 mm) / 2",
+          "requested_body_names": [
+            "Caster_Wheel"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "PolarFire_SoC_Board"
+          ],
+          "centred": true,
+          "corner": [
+            55.0,
+            12.0,
+            65.0
+          ],
+          "height": "3",
+          "id": 112,
+          "length": "100",
+          "name": "PolarFire_PCB",
+          "operation": "new_body",
+          "param_names": [
+            "d57",
+            "d58",
+            "d59"
+          ],
+          "requested_body_names": [
+            "PolarFire_SoC_Board"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "86"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "PolarFire_Heatsink"
+          ],
+          "centred": true,
+          "corner": [
+            55.0,
+            12.0,
+            72.5
+          ],
+          "height": "11",
+          "id": 113,
+          "length": "40",
+          "name": "CoreVectorBlox_Sink",
+          "operation": "new_body",
+          "param_names": [
+            "d60",
+            "d61",
+            "d62"
+          ],
+          "requested_body_names": [
+            "PolarFire_Heatsink"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "40"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "ATSAME70_MCU_Board"
+          ],
+          "centred": true,
+          "corner": [
+            -55.0,
+            12.0,
+            65.0
+          ],
+          "height": "3",
+          "id": 114,
+          "length": "92",
+          "name": "ATSAME70_PCB",
+          "operation": "new_body",
+          "param_names": [
+            "d63",
+            "d64",
+            "d65"
+          ],
+          "requested_body_names": [
+            "ATSAME70_MCU_Board"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "72"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Battery_Pack"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            -76.0,
+            68.0
+          ],
+          "height": "24",
+          "id": 115,
+          "length": "110",
+          "name": "LiPo_Battery",
+          "operation": "new_body",
+          "param_names": [
+            "d66",
+            "d67",
+            "d68"
+          ],
+          "requested_body_names": [
+            "Battery_Pack"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "36"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Upper_Shell"
+          ],
+          "centred": true,
+          "corner": [
+            0.0,
+            0.0,
+            106.0
+          ],
+          "height": "40",
+          "id": 116,
+          "length": "256",
+          "name": "Canopy_Blank",
+          "operation": "new_body",
+          "param_names": [
+            "d69",
+            "d70",
+            "d71"
+          ],
+          "requested_body_names": [
+            "Upper_Shell"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "196"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Upper_Shell",
+          "edge_names": [
+            "F116:+x|F116:+y",
+            "F116:+y|F116:-x",
+            "F116:+x|F116:-y",
+            "F116:-x|F116:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                128.0,
+                98.0,
+                126.0
+              ],
+              "min": [
+                -128.0,
+                -98.0,
+                86.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                128.0,
+                98.0,
+                126.0
+              ],
+              "min": [
+                -128.0,
+                -98.0,
+                86.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                128.0,
+                98.0,
+                126.0
+              ],
+              "min": [
+                -128.0,
+                -98.0,
+                86.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                128.0,
+                98.0,
+                126.0
+              ],
+              "min": [
+                -128.0,
+                -98.0,
+                86.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              128.0,
+              98.0,
+              106.0
+            ],
+            [
+              -128.0,
+              98.0,
+              106.0
+            ],
+            [
+              128.0,
+              -98.0,
+              106.0
+            ],
+            [
+              -128.0,
+              -98.0,
+              106.0
+            ]
+          ],
+          "id": 117,
+          "name": "Canopy_Corner_Fillets",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d72"
+          ],
+          "radius": "28",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Upper_Shell",
+          "edge_names": [
+            "F116:+y|F116:+z"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                -1.0,
+                0.0,
+                0.0
+              ],
+              "max": [
+                128.0,
+                98.0,
+                126.0
+              ],
+              "min": [
+                -128.0,
+                -98.0,
+                86.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              0.0,
+              98.0,
+              126.0
+            ]
+          ],
+          "id": 118,
+          "name": "Canopy_Top_Fillet",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d73"
+          ],
+          "radius": "10",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Upper_Shell",
+          "face_names": [
+            "F116:-z"
+          ],
+          "faces": [
+            [
+              0.0,
+              0.0,
+              86.0
+            ]
+          ],
+          "id": 119,
+          "name": "Canopy_Hollow_Shell",
+          "param_names": [
+            "d74"
+          ],
+          "suppressed": false,
+          "thickness": "4",
+          "type": "shell"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "base": [
+            75.0,
+            0.0,
+            126.5
+          ],
+          "body_names": [
+            "Camera_Mast"
+          ],
+          "height": "mast_h",
+          "id": 120,
+          "name": "Vision_Mast",
+          "operation": "new_body",
+          "param_names": [
+            "d75",
+            "d76"
+          ],
+          "radius": "(26 mm) / 2",
+          "requested_body_names": [
+            "Camera_Mast"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body_names": [
+            "Camera_Gimbal_Head"
+          ],
+          "centred": true,
+          "corner": [
+            82.0,
+            0.0,
+            "126.5 + mast_h + 21.5"
+          ],
+          "height": "42",
+          "id": 121,
+          "length": "52",
+          "name": "Camera_Pod",
+          "operation": "new_body",
+          "param_names": [
+            "d77",
+            "d78",
+            "d79"
+          ],
+          "requested_body_names": [
+            "Camera_Gimbal_Head"
+          ],
+          "suppressed": false,
+          "type": "box",
+          "width": "108"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "body": "Camera_Gimbal_Head",
+          "edge_names": [
+            "F121:+x|F121:+y",
+            "F121:+y|F121:-x",
+            "F121:+x|F121:-y",
+            "F121:-x|F121:-y"
+          ],
+          "edge_refs": [
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                108.0,
+                54.0,
+                284.0
+              ],
+              "min": [
+                56.0,
+                -54.0,
+                242.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                108.0,
+                54.0,
+                284.0
+              ],
+              "min": [
+                56.0,
+                -54.0,
+                242.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                108.0,
+                54.0,
+                284.0
+              ],
+              "min": [
+                56.0,
+                -54.0,
+                242.0
+              ]
+            },
+            {
+              "dir": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "max": [
+                108.0,
+                54.0,
+                284.0
+              ],
+              "min": [
+                56.0,
+                -54.0,
+                242.0
+              ]
+            }
+          ],
+          "edges": [
+            [
+              108.0,
+              54.0,
+              263.0
+            ],
+            [
+              56.0,
+              54.0,
+              263.0
+            ],
+            [
+              108.0,
+              -54.0,
+              263.0
+            ],
+            [
+              56.0,
+              -54.0,
+              263.0
+            ]
+          ],
+          "id": 122,
+          "name": "Camera_Pod_Fillets",
+          "overflow": "keep_edges",
+          "param_names": [
+            "d80"
+          ],
+          "radius": "8",
+          "suppressed": false,
+          "turn": "auto",
+          "type": "fillet"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            106.0,
+            0.0,
+            "126.5 + mast_h + 21.5"
+          ],
+          "height": "15",
+          "id": 123,
+          "name": "Main_Lens_Barrel",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d81",
+            "d82"
+          ],
+          "participants": [
+            "Camera_Gimbal_Head"
+          ],
+          "radius": "(28 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            106.0,
+            34.0,
+            "126.5 + mast_h + 21.5"
+          ],
+          "height": "6",
+          "id": 124,
+          "name": "ToF_Sensor_L",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d83",
+            "d84"
+          ],
+          "participants": [
+            "Camera_Gimbal_Head"
+          ],
+          "radius": "(14 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            106.0,
+            -34.0,
+            "126.5 + mast_h + 21.5"
+          ],
+          "height": "6",
+          "id": 125,
+          "name": "ToF_Sensor_R",
+          "name_kept_by": [],
+          "operation": "join",
+          "param_names": [
+            "d85",
+            "d86"
+          ],
+          "participants": [
+            "Camera_Gimbal_Head"
+          ],
+          "radius": "(14 mm) / 2",
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    },
+    {
+      "command": "timeline.add",
+      "params": {
+        "feature": {
+          "axis": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "base": [
+            121.5,
+            0.0,
+            "126.5 + mast_h + 21.5"
+          ],
+          "body_names": [
+            "Camera_Optic_Glass"
+          ],
+          "height": "2",
+          "id": 126,
+          "name": "Camera_Lens_Glass",
+          "operation": "new_body",
+          "param_names": [
+            "d87",
+            "d88"
+          ],
+          "radius": "(21 mm) / 2",
+          "requested_body_names": [
+            "Camera_Optic_Glass"
+          ],
+          "suppressed": false,
+          "type": "cylinder"
+        }
+      }
+    }
+  ]
+}

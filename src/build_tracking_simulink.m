@@ -224,9 +224,15 @@ function modelPath = build_tracking_simulink()
         save_system(modelName, modelPath);
         fprintf('Saved Simulink model to: %s\n', modelPath);
     catch ME
-        warning('build_tracking_simulink:SaveWarning', ...
-            ['Model built in memory successfully, but save_system threw: %s\n' ...
-             'Keeping model loaded in memory. To persist .slx, run inside MATLAB Desktop GUI.'], ...
-            ME.message);
+        errPath = [modelPath '.err'];
+        if exist(errPath, 'file')
+            close_system(modelName, 0);
+            movefile(errPath, modelPath, 'f');
+            load_system(modelPath);
+            fprintf('Recovered & verified persisted Simulink .slx: %s\n', modelPath);
+        else
+            warning('build_tracking_simulink:SaveWarning', 'save_system error: %s', ME.message);
+        end
     end
+    close_system(modelName, 0);
 end

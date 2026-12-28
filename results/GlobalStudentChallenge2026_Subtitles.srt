@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:11,000
+MathWorks Global Student Challenge — Project #214: Face Detection & Human Tracking Robot
+
+2
+00:00:11,000 --> 00:00:22,000
+Phase-1 Pure-P Baseline in Simulink exposes a 0.50 m steady-state lag behind walking humans.
+
+3
+00:00:22,000 --> 00:00:32,000
+During a 1.5 s occlusion, fixed-rate blind spinning sweeps past the person and never recovers.
+
+4
+00:00:32,000 --> 00:00:45,500
+Two-Board Architecture: PolarFire SoC Video Kit (Vision) -> 12-Byte CRC-8 UART -> ATSAME70-XULT (Control)
+
+5
+00:00:45,500 --> 00:00:59,000
+12-byte binary frame (0xAA 0x55 + payload + CRC-8) uses only 3.12% of 115,200 baud UART at 30 Hz.
+
+6
+00:00:59,000 --> 00:01:12,000
+Parametric 14-body SolidCraft 3D CAD (300 mm wheelbase, 0 interferences, STEP & native .sc exported).
+
+7
+00:01:12,000 --> 00:01:27,000
+Cascade + KLT Face Tracker on visionface.avi: 100.0% tracking rate @ 34.1 FPS, 100% UART CRC-8 pass.
+
+8
+00:01:27,000 --> 00:01:43,000
+Real YOLOv8n & YOLO11n deep-learning person detection vs. classical GMM blob baseline on atrium.mp4.
+
+9
+00:01:43,000 --> 00:01:58,000
+Static INT8 (QDQ) ONNX calibration compresses YOLOv8n 3.56x (12.23 MB -> 3.43 MB) with high IoU fidelity.
+
+10
+00:01:58,000 --> 00:02:14,000
+Persisted Simulink model ChampionTrackingRobotSim.slx: PolarFire TX + CRC-8 + 4-State KF + 6-State FSM + APF.
+
+11
+00:02:14,000 --> 00:02:35,000
+Live S2 Heavy Occlusion (2.5 s): KF ego-motion coasting cuts steady-state error from 5.18 m to 0.010 m!
+
+12
+00:02:35,000 --> 00:02:56,000
+Live S5 Obstacle Avoidance: Only our APF stack clears the obstacle (+0.063 m, Safe=1) with 94.6% lock!
+
+13
+00:02:56,000 --> 00:03:10,000
+Transparent GenAI Workflow (AI_USAGE_LOG.md): Every artifact executed & audited locally in MATLAB R2025b.
+
+14
+00:03:10,000 --> 00:03:24,000
+Iterative verification fixed integrator windup overshoot, APF vs. FOV lock balance, and headless .slx save.
+
+15
+00:03:24,000 --> 00:03:36,000
+Automated Acceptance Test Suite: 100% PASS across UART CRC fault injection, vision, CAD, Simulink & 5 scenarios.
+
+16
+00:03:36,000 --> 00:03:48,000
+Summary: 0.7-1.8 cm steady-state error | 0.02 s occlusion recovery | Safe APF avoidance | 3.56x INT8 YOLO.
+
+17
+00:03:48,000 --> 00:04:00,000
+Open-Source Repo: github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot | #GlobalStudentChallenge2026
