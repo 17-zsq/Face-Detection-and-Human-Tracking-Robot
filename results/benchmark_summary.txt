@@ -1,0 +1,32 @@
+=== Multi-Scenario Ablation Benchmark (5 Scenarios x 4 Methods) ===
+
+--- S1_Nominal_SCurve ---
+  Baseline_P           | DistRMSE=2.766m | FinalErr=4.310m | BearRMSE= 1.21deg | MinD= 2.00m | Det= 40.0% | Reacq=  Infs | ObsClr=  NaNm | Safe=1
+  PID_Hold             | DistRMSE=0.338m | FinalErr=0.332m | BearRMSE= 1.02deg | MinD= 1.17m | Det= 93.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+  PID_KF_Supervisor    | DistRMSE=0.256m | FinalErr=0.013m | BearRMSE= 1.20deg | MinD= 1.47m | Det= 93.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+  PID_KF_APF_Optimal   | DistRMSE=0.343m | FinalErr=0.007m | BearRMSE= 1.30deg | MinD= 1.46m | Det= 93.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+
+--- S2_Heavy_Occlusion ---
+  Baseline_P           | DistRMSE=3.370m | FinalErr=5.175m | BearRMSE= 3.23deg | MinD= 2.01m | Det= 36.5% | Reacq=13.38s | ObsClr=  NaNm | Safe=1
+  PID_Hold             | DistRMSE=0.431m | FinalErr=0.318m | BearRMSE= 1.41deg | MinD= 1.18m | Det= 89.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+  PID_KF_Supervisor    | DistRMSE=0.258m | FinalErr=0.014m | BearRMSE= 0.93deg | MinD= 1.47m | Det= 89.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+  PID_KF_APF_Optimal   | DistRMSE=0.340m | FinalErr=0.010m | BearRMSE= 1.22deg | MinD= 1.42m | Det= 89.9% | Reacq= 0.02s | ObsClr=  NaNm | Safe=1
+
+--- S3_Sudden_Stop ---
+  Baseline_P           | DistRMSE=0.526m | FinalErr=0.002m | BearRMSE= 0.26deg | MinD= 1.50m | Det=100.0% | Reacq= 0.00s | ObsClr=  NaNm | Safe=1
+  PID_Hold             | DistRMSE=0.420m | FinalErr=0.358m | BearRMSE= 0.29deg | MinD= 1.14m | Det=100.0% | Reacq= 0.00s | ObsClr=  NaNm | Safe=1
+  PID_KF_Supervisor    | DistRMSE=0.292m | FinalErr=0.016m | BearRMSE= 0.32deg | MinD= 1.48m | Det=100.0% | Reacq= 0.00s | ObsClr=  NaNm | Safe=1
+  PID_KF_APF_Optimal   | DistRMSE=0.403m | FinalErr=0.019m | BearRMSE= 0.45deg | MinD= 1.41m | Det=100.0% | Reacq= 0.00s | ObsClr=  NaNm | Safe=1
+
+--- S4_Noisy_LowFPS ---
+  Baseline_P           | DistRMSE=2.801m | FinalErr=4.343m | BearRMSE= 1.50deg | MinD= 2.04m | Det= 36.4% | Reacq=  Infs | ObsClr=  NaNm | Safe=1
+  PID_Hold             | DistRMSE=0.367m | FinalErr=0.354m | BearRMSE= 1.82deg | MinD= 1.15m | Det= 90.0% | Reacq= 0.10s | ObsClr=  NaNm | Safe=1
+  PID_KF_Supervisor    | DistRMSE=0.275m | FinalErr=0.051m | BearRMSE= 1.70deg | MinD= 1.36m | Det= 90.4% | Reacq= 0.10s | ObsClr=  NaNm | Safe=1
+  PID_KF_APF_Optimal   | DistRMSE=0.355m | FinalErr=0.053m | BearRMSE= 1.83deg | MinD= 1.37m | Det= 89.6% | Reacq= 0.10s | ObsClr=  NaNm | Safe=1
+
+--- S5_Obstacle_Avoid ---
+  Baseline_P           | DistRMSE=0.546m | FinalErr=0.012m | BearRMSE= 1.25deg | MinD= 1.51m | Det=100.0% | Reacq= 0.00s | ObsClr=-0.40m | Safe=0
+  PID_Hold             | DistRMSE=0.292m | FinalErr=0.310m | BearRMSE= 1.30deg | MinD= 1.19m | Det=100.0% | Reacq= 0.00s | ObsClr=-0.28m | Safe=0
+  PID_KF_Supervisor    | DistRMSE=0.252m | FinalErr=0.018m | BearRMSE= 1.27deg | MinD= 1.47m | Det=100.0% | Reacq= 0.00s | ObsClr=-0.31m | Safe=0
+  PID_KF_APF_Optimal   | DistRMSE=0.359m | FinalErr=0.018m | BearRMSE= 5.46deg | MinD= 1.43m | Det= 94.6% | Reacq= 0.00s | ObsClr= 0.06m | Safe=1
+

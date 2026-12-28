@@ -1,0 +1,10 @@
+=== Baseline Simulink Tracking Metrics ===
+Detection Ratio:        39.97 %
+Min Safety Distance:    1.988 m (limit > 0.50 m)
+Final Distance:         5.805 m (ref = 1.50 m)
+Final Distance Error:   4.305 m
+Bearing RMSE (det):     1.24 deg
+Max Linear Speed:       1.164 m/s
+Max |Angular Speed|:    0.585 rad/s
+Post-Occlusion Reacq.:  NaN s
+Collision-Free:         1

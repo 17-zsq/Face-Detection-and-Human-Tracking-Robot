@@ -1,0 +1,11 @@
+=== Automated Verification Suite: 9 / 9 PASSED ===
+
+[PASS] UART CRC-8 Roundtrip & Fault Rejection     | Actual: valid=1, bad_rejected=1, range=2.137m | Req: valid=1, bad_rejected=1
+[PASS] Face Video KLT Tracking Rate               | Actual: 100.0% @ 34.1 FPS          | Req: >= 95.0%, CRC 100%
+[PASS] S1 Nominal Final Distance Error            | Actual: 0.007 m                    | Req: < 0.15 m
+[PASS] S1 Nominal Post-Occlusion Reacq            | Actual: 0.02 s                     | Req: < 1.0 s
+[PASS] S2 Heavy Occlusion (2.5s) Recovery         | Actual: 0.02 s (Det=89.9%)         | Req: < 1.5 s
+[PASS] S3 Sudden Stop Anti-Collision              | Actual: min dist = 1.41 m          | Req: > 0.55 m
+[PASS] S4 Low-FPS (10Hz) Noisy Bearing RMSE       | Actual: 1.83 deg                   | Req: < 8.0 deg
+[PASS] S5 Static Obstacle Clearance               | Actual: 0.063 m                    | Req: > 0.05 m
+[PASS] S5 Post-Avoidance Tracking Error           | Actual: 0.018 m (Det=94.6%)        | Req: < 0.15 m

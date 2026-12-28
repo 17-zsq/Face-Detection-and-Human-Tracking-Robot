@@ -1,0 +1,6 @@
+*.asv
+*.slx.err
+*.slxc
+slprj/
+src/results/
+*.log
