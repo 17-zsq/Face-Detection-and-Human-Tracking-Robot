@@ -11,6 +11,6 @@
 - [x] **English `README.md`** and complete **`AI_USAGE_LOG.md`** finalized
 - [x] **4-minute video script & storyboard** ready (`docs/DEMO_VIDEO_SCRIPT.md`)
 - [ ] *(User action)* Run `build_tracking_simulink()` once inside **MATLAB Desktop GUI** to persist `models/HumanTrackingRobotSim.slx` (optional, since `-batch` builds in memory cleanly)
-- [ ] *(User action)* Push this local Git repo to a **public GitHub repository** (`git remote add origin <URL> && git push -u origin main`)
+- [x] *(Done)* Public GitHub repository created & pushed: `https://github.com/17-zsq/Face-Detection-and-Human-Tracking-Robot`
 - [ ] *(User action)* Record 4-minute video following `docs/DEMO_VIDEO_SCRIPT.md`, upload to YouTube/BiliBili with `#GlobalStudentChallenge2026` in title
 - [ ] *(User action)* Submit GitHub URL + Video URL via the official MathWorks Global Student Challenge form **before 2027-03-05 13:00 EST** (recommended: 2027-03-02)
