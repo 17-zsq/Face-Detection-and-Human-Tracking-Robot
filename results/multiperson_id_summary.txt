@@ -1,0 +1,7 @@
+=== Multi-Person Crossing & Target Identity Retention (M = 100 Trials, 3 Pedestrians) ===
+
+Trials with >=1 ID Switch:   Greedy = 100.0% | KF-Only = 100.0% | KF+ReID (Ours) =  97.0%
+Mean ID Switches / Trial:    Greedy = 34.76  | KF-Only =  8.12  | KF+ReID (Ours) =  3.06
+VIP Target ID Retention:     Greedy =  18.8% | KF-Only =  35.8% | KF+ReID (Ours) =  99.1%
+Final VIP Target Lock Rate:  Greedy =  25.0% | KF-Only =   0.0% | KF+ReID (Ours) = 100.0%
+Median Final Error to VIP:   Greedy = 2.336m | KF-Only = 3.058m | KF+ReID (Ours) = 0.019m

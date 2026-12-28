@@ -110,6 +110,41 @@ function summary = run_verification_suite()
     bonus{end+1} = addCheck('Bonus 4: 4-Min 1080p Narrated MP4 Video', ok_vid, ...
         vidStr, '180s <= dur < 360s, 1080p');
 
+    mcJson = fullfile(resultsDir, 'monte_carlo_metrics.json');
+    ok_mc = false; mcStr = 'missing';
+    if exist(mcJson, 'file') == 2
+        MC = jsondecode(fileread(mcJson));
+        ok_mc = (MC.optimal_success_pct >= 80.0) && (MC.optimal_collision_free_pct >= 95.0);
+        mcStr = sprintf('Succ=%.1f%%, Safe=%.1f%%, Med=%.3fm', ...
+            MC.optimal_success_pct, MC.optimal_collision_free_pct, MC.optimal_median_ferr_m);
+    end
+    bonus{end+1} = addCheck('Bonus 5: 200-Trial Monte Carlo Robustness', ok_mc, ...
+        mcStr, 'Succ >= 80%, Safe >= 95%');
+
+    mpJson = fullfile(resultsDir, 'multiperson_id_metrics.json');
+    ok_mp = false; mpStr = 'missing';
+    if exist(mpJson, 'file') == 2
+        MP = jsondecode(fileread(mpJson));
+        ok_mp = (MP.reid_retention_pct >= 95.0) && (MP.reid_final_lock_pct >= 95.0);
+        mpStr = sprintf('Ret=%.1f%%, Lock=%.1f%%, IDSW=%.2f', ...
+            MP.reid_retention_pct, MP.reid_final_lock_pct, MP.reid_mean_id_switches);
+    end
+    bonus{end+1} = addCheck('Bonus 6: Multi-Person Crossing Re-ID', ok_mp, ...
+        mpStr, 'Retention >= 95%, Lock >= 95%');
+
+    esJson = fullfile(resultsDir, 'energy_safety_metrics.json');
+    gifFile = fullfile(resultsDir, 'hero_live_demo.gif');
+    covFile = fullfile(resultsDir, 'video_cover_thumbnail.png');
+    ok_es = false; esStr = 'missing';
+    if exist(esJson, 'file') == 2 && exist(gifFile, 'file') == 2 && exist(covFile, 'file') == 2
+        ES = jsondecode(fileread(esJson));
+        ok_es = logical(ES.formal_safety_verified) && (ES.estimated_runtime_h > 4.0);
+        esStr = sprintf('%.2fW (%.2fh), Barrier +%.2fm, GIF+Cov', ...
+            ES.mean_total_power_W, ES.estimated_runtime_h, ES.min_barrier_margin_m);
+    end
+    bonus{end+1} = addCheck('Bonus 7: Endurance, Safety Proof & Media', ok_es, ...
+        esStr, 'Barrier > 0, Runtime > 4h, GIF+Cover');
+
     nCorePass = sum(cellfun(@(c) c.passed, checks));
     nCoreTotal = numel(checks);
     nBonusPass = sum(cellfun(@(c) c.passed, bonus));

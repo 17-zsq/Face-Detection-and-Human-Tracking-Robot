@@ -1,0 +1,18 @@
+{
+  "num_trials": 100,
+  "greedy_id_switch_trial_pct": 100,
+  "kfonly_id_switch_trial_pct": 100,
+  "reid_id_switch_trial_pct": 97,
+  "greedy_mean_id_switches": 34.76,
+  "kfonly_mean_id_switches": 8.12,
+  "reid_mean_id_switches": 3.06,
+  "greedy_retention_pct": 18.799333888426315,
+  "kfonly_retention_pct": 35.771024146544541,
+  "reid_retention_pct": 99.055769235595236,
+  "greedy_final_lock_pct": 25,
+  "kfonly_final_lock_pct": 0,
+  "reid_final_lock_pct": 100,
+  "greedy_median_final_err_m": 2.3360263223142264,
+  "kfonly_median_final_err_m": 3.0577897786913293,
+  "reid_median_final_err_m": 0.019249417366206445
+}

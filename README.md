@@ -4,7 +4,7 @@
 [![Track](https://img.shields.io/badge/Track-Robotics%20%26%20Embedded%20AI-2EA44F?style=flat)](https://github.com/mathworks/MATLAB-Simulink-Challenge-Project-Hub/tree/main/projects/Face%20Detection%20and%20Human%20Tracking%20Robot)
 [![MATLAB](https://img.shields.io/badge/MATLAB%20%26%20Simulink-R2025b-orange?style=flat)](https://www.mathworks.com/products/matlab.html)
 [![CAD](https://img.shields.io/badge/3D%20CAD-SolidCraft%20STEP%20%2B%20.sc-7C3AED?style=flat)](cad/HumanTrackingRobot.step)
-[![Verification](https://img.shields.io/badge/Core%20Tests-9%2F9%20PASSED%20(13%2F13%20Extended)-brightgreen?style=flat)](results/verification_report.txt)
+[![Verification](https://img.shields.io/badge/Core%20Tests-9%2F9%20PASSED%20(16%2F16%20Extended)-brightgreen?style=flat)](results/verification_report.txt)
 
 A simulation-first, hardware-aligned robotics solution to MathWorks Challenge Project **#214: Face Detection and Human Tracking Robot** (in collaboration with **Microchip Technology Inc.**).
 
@@ -97,7 +97,26 @@ Full CSV: [`results/benchmark_metrics.csv`](results/benchmark_metrics.csv) | Sum
 
 ### C. Narrated 4-Minute Demo Video & Automated Acceptance Tests
 - **Full-HD Narrated Demo Video (`04:00`, 1920×1080, H.264 + AAC + SRT)**: Generated automatically via [`src/video/generate_demo_video.py`](src/video/generate_demo_video.py) into `results/GlobalStudentChallenge2026_DemoVideo.mp4` alongside [`results/GlobalStudentChallenge2026_Subtitles.srt`](results/GlobalStudentChallenge2026_Subtitles.srt) and [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
-- **Automated Verification Suite ([`results/verification_report.txt`](results/verification_report.txt))**: **9 / 9 Core KPIs PASSED** + **4 / 4 Extended Championship Deliverables PASSED (13 / 13 Total)**.
+- **Cover and GIF**: [`results/video_cover_thumbnail.png`](results/video_cover_thumbnail.png), [`results/hero_live_demo.gif`](results/hero_live_demo.gif).
+- **Automated Verification Suite ([`results/verification_report.txt`](results/verification_report.txt))**: **9 / 9 Core KPIs PASSED** + **7 / 7 Extended Championship Deliverables PASSED (16 / 16 Total)**.
+
+### D. Monte Carlo Robustness, Multi-Person ID, Energy and Safety
+These numbers come from the local result files. The 2/200 and 4/200 violation counts were recomputed from `results/monte_carlo_results.mat`.
+
+| Check | Measured result | Source |
+| :--- | :--- | :--- |
+| 200-trial Monte Carlo | Success `88.0%`, collision-free `97.0%`, median final error `0.015 m` | [`results/monte_carlo_summary.txt`](results/monte_carlo_summary.txt) |
+| Worst-case min human distance in those 200 trials | `0.347 m` | same file; **2 / 200** trials went to `<= 0.55 m` |
+| Obstacle collisions in those 200 trials | **4 / 200** trials had obstacle clearance `<= 0` | recomputed from `results/monte_carlo_results.mat` |
+| Multi-person ID retention | Retention `99.1%`, final lock `100.0%`, mean ID switches `3.06` | [`results/multiperson_id_summary.txt`](results/multiperson_id_summary.txt) |
+| Energy and barrier | Mean power `7.98 W`, runtime `7.88 h`, S1–S5 barrier margin `+0.75 m` | [`results/energy_safety_summary.txt`](results/energy_safety_summary.txt) |
+
+The S1–S5 barrier check and the 200-trial Monte Carlo are different tests. The formal barrier result does **not** mean every randomized trial stayed outside `0.55 m`.
+
+![Monte Carlo robustness](results/monte_carlo_robustness.png)
+![Multi-person ID retention](results/multiperson_id_retention.png)
+![Energy and safety barrier](results/energy_and_safety_barrier.png)
+![Demo video cover](results/video_cover_thumbnail.png)
 
 ---
 
@@ -124,8 +143,11 @@ run_baseline_sim();             % Phase 1 baseline metrics & plots
 run_face_video_pipeline();      % Real-video Cascade + KLT + CRC-8 UART
 run_person_yolo_pipeline();     % MATLAB person detection pipeline
 run_benchmark_suite();          % 5-scenario x 4-controller benchmark + 3D view
+run_monte_carlo_suite(200);     % 200-trial robustness study
+run_multiperson_id_test();      % 100-trial multi-person ID retention
+run_energy_and_safety_analysis(); % endurance + kinematic barrier
 int8_quantization_study();      % CoreVectorBlox INT8 & UART link budget
-run_verification_suite();       % 9/9 Core + 4/4 Extended checks (13/13 PASS)
+run_verification_suite();       % 9/9 Core + 7/7 Extended checks (16/16 PASS)
 ```
 
 ```powershell

@@ -1,0 +1,13 @@
+{
+  "num_trials": 200,
+  "baseline_success_pct": 20,
+  "optimal_success_pct": 88,
+  "baseline_collision_free_pct": 59.5,
+  "optimal_collision_free_pct": 97,
+  "baseline_median_ferr_m": 1.9547787456962868,
+  "optimal_median_ferr_m": 0.014929014888154568,
+  "optimal_p95_ferr_m": 2.3599281653907602,
+  "baseline_median_rmse_m": 2.3555738896779186,
+  "optimal_median_rmse_m": 0.37631080782779908,
+  "optimal_min_human_d_m": 0.34666035472649648
+}

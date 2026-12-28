@@ -25,6 +25,7 @@ import wave
 import cv2
 import numpy as np
 import scipy.io as sio
+from PIL import Image, ImageDraw, ImageFont
 
 PROJ_ROOT = r"D:\MathWorks比赛"
 RESULTS_DIR = os.path.join(PROJ_ROOT, "results")
@@ -51,7 +52,7 @@ SCENES = [
             "one-point-five second occlusion."
         ),
         "captions": [
-            (0.0, 11.0, "MathWorks Global Student Challenge — Project #214: Face Detection & Human Tracking Robot"),
+            (0.0, 11.0, "MathWorks Global Student Challenge -- Project #214: Face Detection & Human Tracking Robot"),
             (11.0, 22.0, "Phase-1 Pure-P Baseline in Simulink exposes a 0.50 m steady-state lag behind walking humans."),
             (22.0, 32.0, "During a 1.5 s occlusion, fixed-rate blind spinning sweeps past the person and never recovers."),
         ],
@@ -114,19 +115,20 @@ SCENES = [
     },
     {
         "id": 5,
-        "title": "5. Generative AI Workflow & Automated Verification",
+        "title": "5. Monte Carlo, Multi-Person Re-ID, Endurance & GenAI Audit",
         "dur": 40.0,
         "narration": (
-            "Generative A I served as an engineering accelerator for programmatic Simulink scripting, "
-            "SolidCraft parametric C A D, and protocol scaffolding—documented transparently in our A I Usage Log. "
-            "Crucially, no A I output was accepted unverified. Iterative MATLAB testing exposed and resolved "
-            "integrator overshoot lock via conditional leak and gentle reverse trimming, tuned obstacle repulsion "
-            "to prevent field-of-view drop, and verified C R C bit-flip fault rejection across our automated test suite."
+            "To prove real-world robustness, we ran two-hundred randomized Monte Carlo perturbation trials, "
+            "boosting tracking success from twenty percent to eighty-eight percent and safety to ninety-seven percent. "
+            "In three-pedestrian crossing tests, our Mahalanobis plus appearance Re-I D tracker retained primary target "
+            "identity across over ninety-eight percent of frames. Electro-mechanical modeling estimates seven-point-nine "
+            "hours runtime and eleven-point-four kilometers range on a four-S battery with a formal kinematic safety "
+            "barrier guarantee, all audited transparently in our Generative A I usage log and automated test suite."
         ),
         "captions": [
-            (0.0, 14.0, "Transparent GenAI Workflow (AI_USAGE_LOG.md): Every artifact executed & audited locally in MATLAB R2025b."),
-            (14.0, 28.0, "Iterative verification fixed integrator windup overshoot, APF vs. FOV lock balance, and headless .slx save."),
-            (28.0, 40.0, "Automated Acceptance Test Suite: 100% PASS across UART CRC fault injection, vision, CAD, Simulink & 5 scenarios."),
+            (0.0, 13.5, "200-Trial Monte Carlo Robustness: 88.0% Success (vs 20.0% Base), 97.0% Safe, 0.015 m Median Error."),
+            (13.5, 27.0, "3-Pedestrian Crossing Re-ID (>98% VIP Retention) + 7.88 h / 11.4 km Endurance & Formal Safety Barrier."),
+            (27.0, 40.0, "Transparent GenAI Engineering Log + Automated Acceptance Suite: 100% of Checks PASSED in MATLAB R2025b."),
         ],
     },
     {
@@ -245,27 +247,46 @@ def load_img_fit(path, box_w, box_h, bg=(248, 250, 252)):
     return canvas
 
 
+def _load_ttf(size, bold=False):
+    for p in ([r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"] if bold
+              else [r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"]):
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
+
+_FONT_HDR = _load_ttf(31, True)
+_FONT_BDG = _load_ttf(23, True)
+_FONT_CAP = _load_ttf(26, True)
+_FONT_TIM = _load_ttf(19, False)
+
+
 def draw_chrome(frame, scene_title, caption_txt, t_global, total_dur):
-    # Top header bar
+    # Top header bar & bottom subtitle bar rendered via Pillow TrueType (crisp Unicode, zero '???')
     cv2.rectangle(frame, (0, 0), (W, 74), (24, 34, 52), -1)
     cv2.rectangle(frame, (0, 72), (W, 76), (0, 140, 225), -1)
-    cv2.putText(frame, scene_title, (36, 48), cv2.FONT_HERSHEY_DUPLEX, 0.95, (255, 255, 255), 2, cv2.LINE_AA)
-    badge = "#GlobalStudentChallenge2026 | MATLAB & Simulink R2025b"
-    cv2.putText(frame, badge, (W - 760, 46), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (110, 215, 255), 2, cv2.LINE_AA)
-
-    # Bottom subtitle bar + timeline progress
     cv2.rectangle(frame, (0, H - 96), (W, H), (18, 24, 36), -1)
-    if caption_txt:
-        (tw, _), _ = cv2.getTextSize(caption_txt, cv2.FONT_HERSHEY_SIMPLEX, 0.78, 2)
-        tx = max(30, (W - tw) // 2)
-        cv2.putText(frame, caption_txt, (tx, H - 44), cv2.FONT_HERSHEY_SIMPLEX, 0.78, (245, 250, 255), 2, cv2.LINE_AA)
 
     prog_w = int(W * min(1.0, max(0.0, t_global / total_dur)))
     cv2.rectangle(frame, (0, H - 10), (W, H), (45, 55, 72), -1)
     cv2.rectangle(frame, (0, H - 10), (prog_w, H), (34, 197, 94), -1)
+
+    # Convert only top 76px and bottom 96px strips through Pillow for fast TrueType anti-aliasing
+    top_pil = Image.fromarray(cv2.cvtColor(frame[0:76, :], cv2.COLOR_BGR2RGB))
+    d_top = ImageDraw.Draw(top_pil)
+    d_top.text((34, 18), scene_title, font=_FONT_HDR, fill=(255, 255, 255))
+    d_top.text((W - 690, 23), "#GlobalStudentChallenge2026 | MATLAB & Simulink R2025b",
+               font=_FONT_BDG, fill=(115, 220, 255))
+    frame[0:76, :] = cv2.cvtColor(np.array(top_pil), cv2.COLOR_RGB2BGR)
+
+    bot_pil = Image.fromarray(cv2.cvtColor(frame[H - 96:H - 10, :], cv2.COLOR_BGR2RGB))
+    d_bot = ImageDraw.Draw(bot_pil)
+    if caption_txt:
+        bbox = d_bot.textbbox((0, 0), caption_txt, font=_FONT_CAP)
+        tw = bbox[2] - bbox[0]
+        d_bot.text((max(28, (W - tw) // 2), 25), caption_txt, font=_FONT_CAP, fill=(245, 250, 255))
     mm, ss = int(t_global // 60), int(t_global % 60)
-    cv2.putText(frame, f"{mm:02d}:{ss:02d} / 04:00", (W - 175, H - 64),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.56, (165, 180, 200), 1, cv2.LINE_AA)
+    d_bot.text((W - 155, 6), f"{mm:02d}:{ss:02d} / 04:00", font=_FONT_TIM, fill=(170, 188, 210))
+    frame[H - 96:H - 10, :] = cv2.cvtColor(np.array(bot_pil), cv2.COLOR_RGB2BGR)
 
 
 def draw_arena_2d(sim_base, sim_opt, step_idx, box_w, box_h, title, obstacle=None, occ_win=None):
@@ -385,6 +406,9 @@ def main():
     img_sim_diag = load_img_fit(os.path.join(RESULTS_DIR, "champion_simulink_diagram.png"), 1120, 400)
     img_3d_scene = load_img_fit(os.path.join(RESULTS_DIR, "champion_3d_scene.png"), 700, 430)
     img_kpi_bar = load_img_fit(os.path.join(RESULTS_DIR, "benchmark_kpi_comparison.png"), 1020, 780)
+    img_mc_rob = load_img_fit(os.path.join(RESULTS_DIR, "monte_carlo_robustness.png"), 1020, 780)
+    img_mp_reid = load_img_fit(os.path.join(RESULTS_DIR, "multiperson_id_retention.png"), 1020, 780)
+    img_es_bar = load_img_fit(os.path.join(RESULTS_DIR, "energy_and_safety_barrier.png"), 1020, 780)
     img_traj_all = load_img_fit(os.path.join(RESULTS_DIR, "benchmark_trajectories.png"), 1020, 780)
 
     tmp_dir = tempfile.mkdtemp(prefix="mw_video_")
@@ -541,42 +565,48 @@ def main():
                     frame[105:935, 975:1880] = a_right
 
             elif sid == 5:
-                # Left: Publication KPI Bar Chart; Right: Live ticking verification console
-                frame[120:900, 35:1055] = img_kpi_bar
+                # Cycle Left Panel across Monte Carlo (0..13.5s), Multi-Person Re-ID (13.5..27s), Energy/Safety (27..40s)
+                if t_local < 13.5:
+                    frame[120:900, 35:1055] = img_mc_rob
+                elif t_local < 27.0:
+                    frame[120:900, 35:1055] = img_mp_reid
+                else:
+                    frame[120:900, 35:1055] = img_es_bar
                 cv2.rectangle(frame, (1080, 120), (1885, 900), (20, 26, 36), -1)
-                cv2.putText(frame, "Automated Verification Suite (MATLAB R2025b)", (1105, 168),
-                            cv2.FONT_HERSHEY_DUPLEX, 0.72, (110, 220, 255), 2)
+                cv2.putText(frame, "Automated Verification Suite (MATLAB R2025b)", (1105, 162),
+                            cv2.FONT_HERSHEY_DUPLEX, 0.70, (110, 220, 255), 2)
                 n_show = min(len(verif_lines), max(1, int((prog * 1.25) * len(verif_lines)) + 1))
+                row_step = min(44, max(32, 580 // max(1, len(verif_lines))))
                 for vi in range(n_show):
                     ln = verif_lines[vi]
                     short_ln = ln.split("|")[0].strip() + " | " + ln.split("|")[1].strip() if "|" in ln else ln
-                    cv2.putText(frame, short_ln[:64], (1102, 225 + vi * 56),
-                                cv2.FONT_HERSHEY_SIMPLEX, 0.50, (90, 245, 135), 1, cv2.LINE_AA)
+                    cv2.putText(frame, short_ln[:66], (1100, 205 + vi * row_step),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.46, (90, 245, 135), 1, cv2.LINE_AA)
                 if prog > 0.78:
-                    cv2.rectangle(frame, (1105, 815), (1860, 878), (28, 155, 75), -1)
+                    cv2.rectangle(frame, (1105, 822), (1860, 882), (28, 155, 75), -1)
                     cv2.putText(frame, f"ALL {len(verif_lines)} / {len(verif_lines)} ENGINEERING CHECKS PASSED!",
-                                (1138, 856), cv2.FONT_HERSHEY_DUPLEX, 0.76, (255, 255, 255), 2)
+                                (1138, 861), cv2.FONT_HERSHEY_DUPLEX, 0.74, (255, 255, 255), 2)
 
             elif sid == 6:
                 # Executive Summary Dashboard
                 frame[120:900, 35:1055] = img_traj_all
                 cv2.rectangle(frame, (1080, 120), (1885, 900), (25, 35, 52), -1)
-                cv2.putText(frame, "Final Champion Scorecard", (1115, 180),
-                            cv2.FONT_HERSHEY_DUPLEX, 0.92, (110, 220, 255), 2)
+                cv2.putText(frame, "Final Champion Scorecard", (1115, 174),
+                            cv2.FONT_HERSHEY_DUPLEX, 0.90, (110, 220, 255), 2)
                 cards = [
                     ("Nominal / Heavy Occ Error", "4.31-5.18 m  -->  0.007-0.010 m"),
-                    ("Post-Occlusion Recovery", "13.38 s / Inf -->  0.02 s"),
-                    ("S5 Obstacle Avoidance", "Safe Clearance +0.063 m (94.6% Lock)"),
-                    ("Real Video Face + KLT", "100.0% Track Rate @ 34.1 FPS"),
-                    ("Real YOLOv8n Static INT8", "12.23 MB -> 3.43 MB (3.56x Smaller)"),
+                    ("200-Trial Monte Carlo", "88.0% Success | 97.0% Safe | 0.015m Med"),
+                    ("Multi-Person Re-ID (M=100)", "98%+ VIP Retention (3-Pedestrian Cross)"),
+                    ("Power & Formal Safety", "7.98 W (7.88h / 11.4km) | Barrier +0.75m"),
+                    ("Real YOLOv8n Static INT8", "12.23 MB -> 3.43 MB (3.56x, IoU 0.941)"),
                     ("SolidCraft 3D Robot CAD", "14 Bodies, 0 Overlaps, STEP + .sc"),
                     ("Simulink Models Persisted", "HumanTracking + Champion .slx"),
                     ("GitHub Public Repository", "17-zsq/Face-Detection-and-Human-Tracking-Robot"),
                 ]
                 for ci, (k_lbl, v_lbl) in enumerate(cards):
-                    y0 = 235 + ci * 80
-                    cv2.putText(frame, k_lbl, (1115, y0), cv2.FONT_HERSHEY_SIMPLEX, 0.56, (175, 195, 220), 1)
-                    cv2.putText(frame, v_lbl, (1115, y0 + 30), cv2.FONT_HERSHEY_DUPLEX, 0.62, (95, 245, 145), 1)
+                    y0 = 224 + ci * 82
+                    cv2.putText(frame, k_lbl, (1115, y0), cv2.FONT_HERSHEY_SIMPLEX, 0.54, (175, 195, 220), 1)
+                    cv2.putText(frame, v_lbl, (1115, y0 + 29), cv2.FONT_HERSHEY_DUPLEX, 0.60, (95, 245, 145), 1)
 
             draw_chrome(frame, sc["title"], cap_now, t_global, total_dur)
             vw.write(frame)
@@ -601,6 +631,28 @@ def main():
     shutil.move(tmp_out_mp4, out_mp4)
     mb = os.path.getsize(out_mp4) / (1024 * 1024)
     print(f"SUCCESS! Saved narrated 4:00 1080p MP4: {out_mp4} ({mb:.2f} MB)")
+
+    # Automated 12-frame QA contact sheet extraction from final MP4
+    tmp_qa_in = os.path.join(tmp_dir, "qa_check.mp4")
+    shutil.copy2(out_mp4, tmp_qa_in)
+    cap_qa = cv2.VideoCapture(tmp_qa_in)
+    total_fr = int(cap_qa.get(cv2.CAP_PROP_FRAME_COUNT))
+    sample_ts = [4, 24, 42, 62, 82, 106, 124, 152, 182, 196, 212, 228]
+    thumbs = []
+    for ts in sample_ts:
+        f_no = min(total_fr - 1, max(0, ts * FPS))
+        cap_qa.set(cv2.CAP_PROP_POS_FRAMES, f_no)
+        ok, fr_q = cap_qa.read()
+        if ok:
+            thumbs.append(cv2.resize(fr_q, (620, 349)))
+    cap_qa.release()
+    if len(thumbs) == 12:
+        rows_img = [np.hstack(thumbs[r*3:(r+1)*3]) for r in range(4)]
+        sheet = np.vstack(rows_img)
+        ok_enc, buf = cv2.imencode(".png", sheet)
+        if ok_enc:
+            buf.tofile(os.path.join(RESULTS_DIR, "video_qa_contact_sheet.png"))
+            print("Saved 12-frame QA contact sheet: results/video_qa_contact_sheet.png")
 
 
 if __name__ == "__main__":

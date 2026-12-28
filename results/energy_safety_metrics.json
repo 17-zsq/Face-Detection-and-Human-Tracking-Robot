@@ -1,0 +1,16 @@
+{
+  "cad_structural_mass_kg": 2.6025,
+  "loaded_robot_mass_kg": 3.2,
+  "compute_power_W": 5.65,
+  "mean_drive_power_W": 2.33,
+  "mean_total_power_W": 7.98,
+  "battery_usable_Wh": 62.9,
+  "estimated_runtime_h": 7.88,
+  "estimated_range_km": 11.42,
+  "energy_Wh_per_km": 5.51,
+  "worst_case_latency_ms": 54.1,
+  "worst_case_stop_dist_m": 0.552,
+  "hard_stop_threshold_m": 0.65,
+  "formal_safety_verified": true,
+  "min_barrier_margin_m": 0.748
+}

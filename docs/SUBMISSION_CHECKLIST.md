@@ -11,7 +11,9 @@
 - [x] **Real Deep-Learning YOLO + Static INT8 QDQ Comparison** (`results/yolo_benchmark_metrics.json`, `results/yolo_vs_gmm_comparison.png`, `models/yolov8n_int8.onnx`: `3.56x` compression, `IoU = 0.9409`, `100%` dual person+face lock)
 - [x] **Real-video Cascade + KLT Face Tracking + 12-byte CRC-8 UART** (`34.1 FPS`, `100%` track rate, `100%` CRC pass)
 - [x] **5-scenario × 4-controller ablation benchmark + 3D visualization** (`results/benchmark_metrics.csv`, `benchmark_trajectories.png`, `benchmark_kpi_comparison.png`, `champion_3d_scene.png`)
-- [x] **Automated Acceptance Test Suite**: **9/9 Core KPIs PASSED** (`13/13 Extended Total PASSED`, `results/verification_report.txt`)
+- [x] **Automated Acceptance Test Suite**: **9/9 Core KPIs PASSED** (`16/16 Extended Total PASSED`, `results/verification_report.txt`)
+- [x] **200-trial Monte Carlo, 100-trial multi-person ID, energy/safety analysis, GIF and video cover** generated under `results/`
+- [x] Monte Carlo disclosure: collision-free rate is `97.0%`, not `100%`; worst-case min human distance is `0.347 m`
 - [x] **4-Minute (04:00) 1080p Narrated Demo Video + SRT Subtitles** generated locally:
   - `results/GlobalStudentChallenge2026_DemoVideo.mp4` (H.264 + AAC English narration, `04:00` < `06:00` limit)
   - `results/GlobalStudentChallenge2026_Subtitles.srt` & `docs/DEMO_VIDEO_SCRIPT.md`

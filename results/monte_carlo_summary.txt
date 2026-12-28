@@ -1,0 +1,11 @@
+=== Monte Carlo Robustness Benchmark (N = 200 Randomized Trials) ===
+Perturbations: v_h in [0.30, 0.72] m/s | Occ in [0.5, 2.6] s | Noise up to 0.11m, 3.2deg | Drop up to 10% | 50% Obstacle
+
+Overall Tracking Success Rate (<0.25m & Safe): Baseline =  20.0%  -->  Ours =  88.0%
+Collision-Free Safety Rate:                    Baseline =  59.5%  -->  Ours =  97.0%
+Median Final Distance Error:                   Baseline = 1.955 m -->  Ours = 0.015 m (95th pct: 2.360 m)
+Median Trajectory Distance RMSE:               Baseline = 2.356 m -->  Ours = 0.376 m
+Worst-Case Min Human Distance (Ours, N=200):   0.347 m
+Human-distance violations (min dist <= 0.55 m): 2 / 200
+Collision-free rate uses human dist > 0.55 m AND obstacle clearance > 0 m: 97.0%
+The 0.55 m line is a trial-level safety threshold, not a guarantee that every randomized trial stayed outside it.

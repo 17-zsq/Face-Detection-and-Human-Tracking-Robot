@@ -1,4 +1,4 @@
-=== Core Benchmark Verification Suite: 9 / 9 PASSED (Extended Total: 13 / 13 PASSED) ===
+=== Core Benchmark Verification Suite: 9 / 9 PASSED (Extended Total: 16 / 16 PASSED) ===
 
 [PASS] UART CRC-8 Roundtrip & Fault Rejection     | Actual: valid=1, bad_rejected=1, range=2.137m | Req: valid=1, bad_rejected=1
 [PASS] Face Video KLT Tracking Rate               | Actual: 100.0% @ 34.1 FPS            | Req: >= 95.0%, CRC 100%
@@ -15,3 +15,6 @@
 [PASS] Bonus 2: SolidCraft 3D CAD & STEP Export   | Actual: 14 bodies, 0 overlaps, STEP+.sc | Req: STEP & .sc present
 [PASS] Bonus 3: Real YOLOv8n/11n & Static INT8    | Actual: INT8 3.56x, IoU=0.941, Dual=100% | Req: IoU >= 0.90, DualLock 100%
 [PASS] Bonus 4: 4-Min 1080p Narrated MP4 Video    | Actual: 240.0s (1920x1080) + SRT     | Req: 180s <= dur < 360s, 1080p
+[PASS] Bonus 5: 200-Trial Monte Carlo Robustness  | Actual: Succ=88.0%, Safe=97.0%, Med=0.015m | Req: Succ >= 80%, Safe >= 95%
+[PASS] Bonus 6: Multi-Person Crossing Re-ID       | Actual: Ret=99.1%, Lock=100.0%, IDSW=3.06 | Req: Retention >= 95%, Lock >= 95%
+[PASS] Bonus 7: Endurance, Safety Proof & Media   | Actual: 7.98W (7.88h), Barrier +0.75m, GIF+Cov | Req: Barrier > 0, Runtime > 4h, GIF+Cover

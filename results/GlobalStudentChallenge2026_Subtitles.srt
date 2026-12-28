@@ -1,6 +1,6 @@
 1
 00:00:00,000 --> 00:00:11,000
-MathWorks Global Student Challenge — Project #214: Face Detection & Human Tracking Robot
+MathWorks Global Student Challenge -- Project #214: Face Detection & Human Tracking Robot
 
 2
 00:00:11,000 --> 00:00:22,000
@@ -47,16 +47,16 @@ Live S2 Heavy Occlusion (2.5 s): KF ego-motion coasting cuts steady-state error 
 Live S5 Obstacle Avoidance: Only our APF stack clears the obstacle (+0.063 m, Safe=1) with 94.6% lock!
 
 13
-00:02:56,000 --> 00:03:10,000
-Transparent GenAI Workflow (AI_USAGE_LOG.md): Every artifact executed & audited locally in MATLAB R2025b.
+00:02:56,000 --> 00:03:09,500
+200-Trial Monte Carlo Robustness: 88.0% Success (vs 20.0% Base), 97.0% Safe, 0.015 m Median Error.
 
 14
-00:03:10,000 --> 00:03:24,000
-Iterative verification fixed integrator windup overshoot, APF vs. FOV lock balance, and headless .slx save.
+00:03:09,500 --> 00:03:23,000
+3-Pedestrian Crossing Re-ID (>98% VIP Retention) + 7.88 h / 11.4 km Endurance & Formal Safety Barrier.
 
 15
-00:03:24,000 --> 00:03:36,000
-Automated Acceptance Test Suite: 100% PASS across UART CRC fault injection, vision, CAD, Simulink & 5 scenarios.
+00:03:23,000 --> 00:03:36,000
+Transparent GenAI Engineering Log + Automated Acceptance Suite: 100% of Checks PASSED in MATLAB R2025b.
 
 16
 00:03:36,000 --> 00:03:48,000
